@@ -41,15 +41,22 @@ function sess_read(string $sid): ?array
     if (!valid_sid($sid)) { return null; }
     $file = sess_file($sid);
     if (!is_file($file)) { return null; }
-    $raw = (string) @file_get_contents($file);
-    $raw = str_starts_with($raw, SESS_GUARD) ? substr($raw, strlen(SESS_GUARD)) : $raw;
+
+    $raw = @file_get_contents($file);
+    if (!is_string($raw) || $raw === '') { return null; }
+    if (str_starts_with($raw, SESS_GUARD)) {
+        $raw = substr($raw, strlen(SESS_GUARD));
+    }
+
     $data = json_decode($raw, true);
-    return is_array($data) ? $data : null;
+    return is_array($data) && isset($data['id']) ? $data : null;
 }
 
 function sess_write(string $sid, array $data): bool
 {
     if (!valid_sid($sid)) { return false; }
+    if (!is_dir(SESS_DIR)) { @mkdir(SESS_DIR, 0755, true); }
+
     $data['last_seen'] = iso_now();
     $file = sess_file($sid);
     $tmp  = $file . '.tmp';
@@ -71,12 +78,18 @@ function sess_all(int $limit = 300): array
 {
     $out = [];
     foreach (glob(SESS_DIR . '/*.php') ?: [] as $file) {
-        $raw = (string) @file_get_contents($file);
-        $raw = str_starts_with($raw, SESS_GUARD) ? substr($raw, strlen($SESS_GUARD)) : $raw;
+        $raw = @file_get_contents($file);
+        if (!is_string($raw) || $raw === '') { continue; }
+        if (str_starts_with($raw, SESS_GUARD)) {
+            $raw = substr($raw, strlen(SESS_GUARD));
+        }
         $data = json_decode($raw, true);
         if (is_array($data) && isset($data['id'])) { $out[] = $data; }
     }
-    usort($out, static fn(array $a, array $b): int => strcmp((string) ($b['last_seen'] ?? ''), (string) ($a['last_seen'] ?? '')));
+    usort($out, static fn(array $a, array $b): int => strcmp(
+        (string) ($b['last_seen'] ?? ''),
+        (string) ($a['last_seen'] ?? '')
+    ));
     return array_slice($out, 0, $limit);
 }
 
@@ -105,6 +118,7 @@ function visitor(bool $create = true): ?array
 
 function log_event(string $type, array $ctx = [], ?string $sid = null): void
 {
+    if (!is_dir(LOG_DIR)) { @mkdir(LOG_DIR, 0755, true); }
     $line = sprintf("%s\t%s\t%s\t%s\t%s\t%s\n", iso_now(), $type, $sid ?: '-',
         client_ip(), geo_country(), json_encode($ctx, JSON_UNESCAPED_UNICODE));
     @file_put_contents(LOG_DIR . '/' . date('Y-m-d') . '.log', $line, FILE_APPEND | LOCK_EX);
