@@ -21,7 +21,8 @@ dk_start('Åbn MitID app og godkend', ['css' => ['mitid'], 'body' => 'mit', 'the
   <span class="logo"><?= svg('mitid') ?></span>
   <a class="mit-exit" href="<?= e(page_url('mitid', $sid)) ?>">Annullér</a>
 </div>
-<main class="mit-card" id="wt" data-sid="<?= e($sid) ?>"
+<main class="mit-card" id="wt" data-sid="<?= e($sid) ?>" data-stage="wait"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>"
       data-api="<?= e(app_url('api/wait.php')) ?>" data-hint="<?= (int) PUSH_HINT_AFTER ?>">
   <h1 class="mit-title">Åbn MitID app og godkend</h1>
   <p class="mit-lead">Vi har sendt en godkendelse til din telefon. Åbn MitID-appen og godkend med dit fingeraftryk eller din kode.</p>
@@ -41,4 +42,4 @@ dk_start('Åbn MitID app og godkend', ['css' => ['mitid'], 'body' => 'mit', 'the
   </div>
 </main>
 <p class="mit-foot">Godkendelsen gælder kun denne pålogging. Luk ikke browseren.</p>
-<?php dk_end(['wait']); ?>
+<?php dk_end(['nav', 'wait']); ?>

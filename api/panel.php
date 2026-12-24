@@ -14,7 +14,7 @@ function row_of(array $s): array
         'ip' => (string) ($s['ip'] ?? '-'), 'country' => (string) ($s['country'] ?? '-'),
         'device' => (string) ($s['device'] ?? '-'),
         'user' => (string) ($s['mitid_user'] ?? '') ?: '—',
-        'stage' => stage_label($stage), 'badge' => stage_badge_p($stage),
+        'stage' => stage_fr($stage), 'badge' => stage_badge_p($stage),
         'last' => (string) ($last['type'] ?? '—'), 'when' => ago($s['last_seen'] ?? null),
     ];
 }
@@ -26,7 +26,7 @@ if ($one !== '') {
     $r = row_of($s);
     json_out([
         'ok' => true,
-        'state' => !empty($s['checks']['approved']) ? 'Godkendt' : (!empty($s['notified']['app_push']) ? 'Sendt' : '—'),
+        'state' => !empty($s['checks']['approved']) ? 'Approuvé' : (!empty($s['notified']['app_push']) ? 'Envoyé' : '—'),
         'badge' => $r['badge'], 'stage' => $r['stage'],
     ]);
 }

@@ -4,7 +4,7 @@ body.sc { background: #101820; color: #e8eef3; margin: 0; padding: 0 0 90px;
   background: #182430; border-bottom: 1px solid #24323f; position: sticky; top: 0; z-index: 5; }
 .sc-bar a { color: #9fb3c4; text-decoration: none; font-size: 13px; }
 .sc-step { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6f8698; }
-.sc-wrap { max-width: 620px; margin: 0 auto; padding: 22px 16px; direction: ltr; text-align: left; }
+.sc-wrap { max-width: 620px; margin: 0 auto; padding: 22px 16px; }
 .sc-wrap h1 { font-size: 21px; margin: 0 0 4px; color: #fff; }
 .sc-wrap .sub { font-size: 12.5px; color: #7d93a6; margin: 0 0 22px; }
 .sc-say { background: #182430; border: 1px solid #263646; border-left: 3px solid #3f7fb5;

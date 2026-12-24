@@ -1,0 +1,6 @@
+data
+*.zip
+build.php
+.git
+.gitignore
+mail

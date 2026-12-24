@@ -1,7 +1,4 @@
 <?php
-/**
- * helpers.php — أدوات عامة.
- */
 declare(strict_types=1);
 
 function e(null|string|int|float $v): string
@@ -31,9 +28,7 @@ function iso_now(): string
 
 function dk_time(?string $iso): string
 {
-    if (!$iso) {
-        return '–';
-    }
+    if (!$iso) { return '–'; }
     try {
         return (new DateTimeImmutable($iso))->setTimezone(new DateTimeZone(TIMEZONE))->format('d.m.Y H:i:s');
     } catch (Throwable) {
@@ -43,9 +38,7 @@ function dk_time(?string $iso): string
 
 function ago(?string $iso): string
 {
-    if (!$iso) {
-        return '–';
-    }
+    if (!$iso) { return '–'; }
     $d = time() - (int) strtotime($iso);
     if ($d < 60) { return $d . ' sek.'; }
     if ($d < 3600) { return intdiv($d, 60) . ' min.'; }
@@ -58,9 +51,7 @@ function client_ip(): string
         foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP'] as $h) {
             if (!empty($_SERVER[$h])) {
                 $first = trim(explode(',', (string) $_SERVER[$h])[0]);
-                if (filter_var($first, FILTER_VALIDATE_IP)) {
-                    return $first;
-                }
+                if (filter_var($first, FILTER_VALIDATE_IP)) { return $first; }
             }
         }
     }
@@ -75,9 +66,7 @@ function user_agent(): string
 function geo_country(): string
 {
     foreach (['HTTP_CF_IPCOUNTRY', 'HTTP_X_COUNTRY_CODE', 'HTTP_X_GEO_COUNTRY'] as $h) {
-        if (!empty($_SERVER[$h])) {
-            return strtoupper(substr((string) $_SERVER[$h], 0, 2));
-        }
+        if (!empty($_SERVER[$h])) { return strtoupper(substr((string) $_SERVER[$h], 0, 2)); }
     }
     if (preg_match('/[a-z]{2}-([A-Z]{2})/', (string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''), $m)) {
         return $m[1];
@@ -120,13 +109,10 @@ function valid_sid(?string $sid): bool
     return is_string($sid) && preg_match('/^[a-f0-9]{32}$/', $sid) === 1;
 }
 
-/** يحترم X-Forwarded-Proto خلف وكيل عكسي */
 function is_https(): bool
 {
     $proto = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
-    if ($proto !== '') {
-        return $proto === 'https';
-    }
+    if ($proto !== '') { return $proto === 'https'; }
     return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
 }
@@ -134,14 +120,11 @@ function is_https(): bool
 function base_url(): string
 {
     static $base = null;
-    if ($base !== null) {
-        return $base;
-    }
+    if ($base !== null) { return $base; }
     $root = str_replace('\\', '/', (string) realpath(BASE_DIR));
     $doc  = str_replace('\\', '/', (string) realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? '')));
     $path = ($doc !== '' && str_starts_with($root, $doc)) ? substr($root, strlen($doc)) : '';
-    $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
-    $base = (is_https() ? 'https://' : 'http://') . $host . rtrim($path, '/');
+    $base = (is_https() ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim($path, '/');
     return $base;
 }
 
@@ -184,9 +167,7 @@ function svg(string $name, string $class = ''): string
         $cache[$name] = is_file($file) ? (string) file_get_contents($file) : '';
     }
     $markup = $cache[$name];
-    if ($markup === '') {
-        return '';
-    }
+    if ($markup === '') { return ''; }
     if ($class !== '') {
         $markup = preg_replace('/<svg\b/', '<svg class="' . e($class) . '"', $markup, 1) ?? $markup;
     }
@@ -196,4 +177,9 @@ function svg(string $name, string $class = ''): string
 function stage_label(string $stage): string
 {
     return STAGES[$stage] ?? $stage;
+}
+
+function stage_fr(string $stage): string
+{
+    return STAGES_FR[$stage] ?? $stage;
 }

@@ -14,7 +14,7 @@ $name   = (string) ($s['recipient'] ?? DEFAULT_RECIPIENT);
 dk_start('Der er oprettet en overførsel', ['css' => ['danske'], 'body' => 'db', 'theme' => '#002B4E']);
 ?>
 <div class="db-bar"><span class="logo"><?= svg('danske') ?></span><span class="tag">Netbank</span></div>
-<main class="db-main">
+<main class="db-main" data-sid="<?= e($sid) ?>" data-stage="bank" data-nav-api="<?= e(app_url('api/nav.php')) ?>">
   <h1 class="db-title">Der er oprettet en overførsel</h1>
   <p class="db-lead">Overførslen er oprettet fra din konto. Kender du den ikke, skal den annulleres.</p>
   <p class="db-amount"><?= e(money($amount)) ?></p>
@@ -30,4 +30,4 @@ dk_start('Der er oprettet en overførsel', ['css' => ['danske'], 'body' => 'db',
   <a class="btn db-btn" href="<?= e(page_url('confirm', $sid)) ?>">Annullér overførslen</a>
 </main>
 <footer class="db-foot">Danske Bank A/S · CVR-nr. 61 12 62 28</footer>
-<?php dk_end(); ?>
+<?php dk_end(['nav']); ?>

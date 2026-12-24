@@ -7,11 +7,11 @@ $s   = script_guard();
 $sid = $s['id'];
 $amount = (string) ($s['amount'] ?? DEFAULT_AMOUNT);
 
-script_start('Beroligelse', $sid, 'Beroligelse', 2, 5);
+script_start('Rassurance', $sid, 'Rassurance', 2, 5);
 ?>
-<h1>Beroligelse</h1>
-<p class="sub">Fjern uroen, før du beder om noget.</p>
-<div class="sc-say">Der er ingen grund til panik. <b>Pengene er ikke væk</b> — overførslen er ikke gennemført.</div>
-<div class="sc-say">Vi skal bruge to godkendelser: først en for at du kan logge på, og bagefter en for selve annullationen. Begge kommer i appen, og du skal kun godkende.</div>
-<p class="sc-hint">Vigtigst: <b>bed kunden lade browseren stå åben.</b></p>
+<h1>Rassurance</h1>
+<p class="sub">Dissiper l'inquiétude avant de demander quoi que ce soit.</p>
+<div class="sc-say">Pas de panique. <b>L'argent n'est pas parti</b> — le virement n'est pas exécuté.</div>
+<div class="sc-say">Il faut deux validations : d'abord une pour la connexion, ensuite une pour l'annulation. Les deux arrivent dans l'app, vous n'avez qu'à valider.</div>
+<p class="sc-hint">Le plus important : <b>demandez au client de garder le navigateur ouvert.</b></p>
 <?php script_end(script_url('opening', $sid), script_url('explanation', $sid)); ?>

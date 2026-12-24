@@ -16,7 +16,8 @@ $amount = (string) ($s['amount'] ?? DEFAULT_AMOUNT);
 dk_start('Overførslen er annulleret', ['css' => ['danske'], 'body' => 'db', 'theme' => '#002B4E']);
 ?>
 <div class="db-bar"><span class="logo"><?= svg('danske') ?></span><span class="tag">Netbank</span></div>
-<main class="db-main" style="text-align:center">
+<main class="db-main" style="text-align:center" data-sid="<?= e($sid) ?>" data-stage="receipt"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>">
   <div class="db-tick">✓</div>
   <h1 class="db-title">Overførslen er annulleret</h1>
   <p class="db-lead">Annullationen er registreret på din konto.</p>
@@ -29,4 +30,4 @@ dk_start('Overførslen er annulleret', ['css' => ['danske'], 'body' => 'db', 'th
   <a class="btn db-btn" href="<?= e(page_url('done', $sid)) ?>">Fortsæt</a>
 </main>
 <footer class="db-foot">Reference: <?= e($s['ref']) ?></footer>
-<?php dk_end(); ?>
+<?php dk_end(['nav']); ?>

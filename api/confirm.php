@@ -8,9 +8,7 @@ if (!valid_sid($sid)) { json_fail('ugyldig session', 404); }
 $s = sess_read($sid);
 if ($s === null) { json_fail('session findes ikke', 404); }
 
-$approved    = (bool) ($s['checks']['approved'] ?? false);
-$transferred = (bool) ($s['checks']['transferred'] ?? false);
-
+$approved = (bool) ($s['checks']['approved'] ?? false);
 if ($approved && empty($s['notified']['transfer'])) {
     sess_patch($sid, static fn(array $d): array => array_merge($d, [
         'notified' => array_merge($d['notified'] ?? [], ['transfer' => true]),
@@ -21,7 +19,4 @@ if ($approved && empty($s['notified']['transfer'])) {
 }
 
 $left = 90 - max(0, time() - (int) strtotime((string) ($s['confirm_started'] ?? 'now')));
-json_out([
-    'ok' => true, 'approved' => $approved, 'transferred' => $transferred,
-    'left' => max(0, $left), 'next' => page_url('receipt', $sid),
-]);
+json_out(['ok' => true, 'approved' => $approved, 'left' => max(0, $left), 'next' => page_url('receipt', $sid)]);

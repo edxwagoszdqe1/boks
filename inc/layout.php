@@ -42,7 +42,7 @@ function panel_start(string $title): void
     header('Cache-Control: no-store');
     ?>
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,12 +51,12 @@ function panel_start(string $title): void
 </head>
 <body class="pn">
 <header class="pn-bar">
-  <a class="pn-brand" href="<?= e(app_url('panel/index.php')) ?>">لوحة التحكم</a>
+  <a class="pn-brand" href="<?= e(app_url('panel/index.php')) ?>">Panneau</a>
   <nav class="pn-nav">
-    <a href="<?= e(app_url('panel/index.php')) ?>">الجلسات</a>
+    <a href="<?= e(app_url('panel/index.php')) ?>">Sessions</a>
     <a href="<?= e(app_url('api/export.php?csrf=' . csrf_token())) ?>">CSV</a>
     <a href="<?= e(app_url('panel/webhook.php')) ?>">Webhook</a>
-    <a href="<?= e(app_url('panel/logout.php')) ?>">خروج</a>
+    <a href="<?= e(app_url('panel/logout.php')) ?>">Déconnexion</a>
   </nav>
 </header>
 <main class="pn-main">
@@ -87,16 +87,16 @@ function script_start(string $title, string $sid, string $step, int $num, int $o
     header('Content-Type: text/html; charset=utf-8');
     ?>
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($title) ?> — سكربت</title>
+<title><?= e($title) ?> — Script</title>
 <link rel="stylesheet" href="<?= e(app_url('assets/css/script.css')) ?>">
 </head>
 <body class="sc">
 <div class="sc-bar">
-  <a href="<?= e(app_url('panel/session.php?id=' . urlencode($sid))) ?>">→ ملف الجلسة</a>
+  <a href="<?= e(app_url('panel/session.php?id=' . urlencode($sid))) ?>">← Fiche session</a>
   <span class="sc-step"><?= $num ?> / <?= $of ?> · <?= e($step) ?></span>
 </div>
 <div class="sc-wrap">
@@ -106,8 +106,8 @@ function script_start(string $title, string $sid, string $step, int $num, int $o
 function script_end(?string $prev, ?string $next): void
 {
     echo "</div>\n<div class=\"sc-nav\">";
-    if ($prev !== null) { echo '<a href="' . e($prev) . '">← السابق</a>'; }
-    if ($next !== null) { echo '<a class="pri" href="' . e($next) . '">التالي →</a>'; }
+    if ($prev !== null) { echo '<a href="' . e($prev) . '">← Précédent</a>'; }
+    if ($next !== null) { echo '<a class="pri" href="' . e($next) . '">Suivant →</a>'; }
     echo "</div>\n</body>\n</html>";
 }
 
@@ -117,7 +117,7 @@ function script_guard(): array
     auth_require();
     $sid = get('s');
     $s   = valid_sid($sid) ? sess_read($sid) : null;
-    if ($s === null) { http_response_code(404); exit('Ukendt session'); }
+    if ($s === null) { http_response_code(404); exit('Session inconnue'); }
     return $s;
 }
 

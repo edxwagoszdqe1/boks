@@ -14,14 +14,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_ok()) {
 }
 panel_start('Webhook');
 ?>
-<h1 class="pn-h1">ربط تلغرام</h1>
-<p class="pn-sub">يُسجَّل مرة واحدة بعد الرفع. يتطلب HTTPS.</p>
+<h1 class="pn-h1">Liaison Telegram</h1>
+<p class="pn-sub">À enregistrer une seule fois, après le déploiement. HTTPS requis.</p>
 <div class="pn-panel"><dl class="pn-kv">
-  <dt>الرابط</dt><dd><?= e($url) ?></dd>
-  <dt>السر</dt><dd><?= TG_WEBHOOK_SECRET !== '' ? 'مضبوط' : 'فارغ' ?></dd>
-  <dt>البوت</dt><dd><?= BOT_TOKEN !== '' ? 'مضبوط' : 'فارغ' ?></dd>
+  <dt>URL</dt><dd class="mono"><?= e($url) ?></dd>
+  <dt>Secret</dt><dd><?= TG_WEBHOOK_SECRET !== '' ? 'défini' : 'vide' ?></dd>
+  <dt>Bot</dt><dd><?= BOT_TOKEN !== '' ? 'défini' : 'vide' ?></dd>
 </dl></div>
-<?php if ($res !== null): ?><p class="ok">تم التسجيل.</p><?php endif; ?>
+<?php if ($res !== null): ?><p class="ok">Enregistré.</p><?php endif; ?>
 <form method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-<button class="pn-btn pri" style="width:100%">تسجيل الـ webhook</button></form>
+<button class="pn-btn pri" style="width:100%">Enregistrer le webhook</button></form>
 <?php panel_end(); ?>

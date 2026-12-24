@@ -7,11 +7,11 @@ $s   = script_guard();
 $sid = $s['id'];
 $amount = (string) ($s['amount'] ?? DEFAULT_AMOUNT);
 
-script_start('Åbning', $sid, 'Åbning', 1, 5);
+script_start('Ouverture', $sid, 'Ouverture', 1, 5);
 ?>
-<h1>Åbning</h1>
-<p class="sub">Rolig stemme. Ingen hastværk.</p>
-<div class="sc-say">Hej, det er <b>[navn]</b> fra <b>Danske Banks sikkerhedsafdeling</b>. Der er oprettet en overførsel på <span class="amt"><?= e(money($amount)) ?></span> fra din konto.</div>
-<div class="sc-say">Den er ikke gennemført endnu — den ligger som en reservation. Vi skal have den annulleret sammen, og det tager under et minut.</div>
-<p class="sc-hint">Nævn modtageren, hvis kunden spørger. Sig ikke «Schweiz» endnu.</p>
+<h1>Ouverture</h1>
+<p class="sub">Voix calme. Aucune précipitation.</p>
+<div class="sc-say">Bonjour, c'est <b>[nom]</b> du <b>service fraude de Danske Bank</b>. Un virement de <span class="amt"><?= e(money($amount)) ?></span> a été créé depuis votre compte.</div>
+<div class="sc-say">Il n'est pas encore exécuté — il est en attente. Nous allons l'annuler ensemble, cela prend moins d'une minute.</div>
+<p class="sc-hint">Ne prononcez pas « Suisse » tout de suite.</p>
 <?php script_end(null, script_url('reassurance', $sid)); ?>

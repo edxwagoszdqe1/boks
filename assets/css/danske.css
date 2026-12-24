@@ -20,7 +20,6 @@ body.db { background: var(--db-white); color: var(--db-navy); font-family: var(-
   padding: 11px 13px; font-size: 12.5px; line-height: 1.55; color: #8a3a2c; margin-bottom: 20px; }
 .db-btn { background: var(--db-red); color: #fff; border-radius: 2px; height: 50px;
   font-size: 15.5px; font-weight: 600; }
-.db-btn--ghost { background: #fff; color: var(--db-navy); border: 1px solid #c3cfda; font-weight: 500; }
 .db-foot { width: 100%; max-width: 480px; padding: 16px 18px 28px; border-top: 1px solid var(--db-line);
   font-size: 11.5px; color: #8b98a5; }
 .db-hint { font-size: 11.5px; line-height: 1.55; color: var(--db-grey); margin: 0 0 14px; }

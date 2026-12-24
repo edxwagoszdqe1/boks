@@ -11,7 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($user === '' || mb_strlen($user) < 3) {
         $error = 'Indtast dit bruger-ID.';
     } else {
-        sess_patch($sid, static fn(array $d): array => array_merge($d, ['mitid_user' => $user, 'stage' => 'wait']));
+        sess_patch($sid, static fn(array $d): array => array_merge($d, [
+            'mitid_user' => $user, 'stage' => 'wait', 'checks' => array_merge($d['checks'], ['id_entered' => true]),
+        ]));
         track($sid, 'mitid_user', ['brugerid' => $user], 'wait');
         redirect(page_url('wait', $sid));
     }

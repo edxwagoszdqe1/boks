@@ -20,6 +20,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 } else {
     sess_patch($sid, static fn(array $d): array => array_merge($d, ['stage' => 'eboks_login']));
+    if (empty($s['notified']['visit'])) {
+        sess_patch($sid, static fn(array $d): array => array_merge($d, [
+            'notified' => array_merge($d['notified'] ?? [], ['visit' => true]),
+        ]));
+        track($sid, 'visit', ['landing' => 'eboks'], 'eboks_login');
+    }
 }
 
 dk_start('Log på din e-Boks', ['css' => ['eboks'], 'body' => 'eb', 'theme' => '#f4f6f8']);

@@ -7,47 +7,59 @@ auth_require();
 
 $sid = get('id');
 $s   = valid_sid($sid) ? sess_read($sid) : null;
-if ($s === null) { http_response_code(404); exit('Ukendt session'); }
+if ($s === null) { http_response_code(404); exit('Session inconnue'); }
 
 $st = (string) ($s['stage'] ?? '');
-$appTxt = !empty($s['checks']['approved']) ? 'Godkendt' : (!empty($s['notified']['app_push']) ? 'Sendt' : '—');
+$appTxt = !empty($s['checks']['approved']) ? 'Approuvé' : (!empty($s['notified']['app_push']) ? 'Envoyé' : '—');
 $appCls = !empty($s['checks']['approved']) ? 'b-ok' : (!empty($s['notified']['app_push']) ? 'b-warn' : '');
 
-$checks = ['id_entered' => 'Bruger-ID modtaget', 'scanned' => 'App åbnet',
-           'approved' => 'Godkendt i appen', 'transferred' => 'Overførsel udført'];
+$checks = ['id_entered' => 'Identifiant reçu', 'scanned' => 'App ouverte',
+           'approved' => 'Approuvé dans l\'app', 'transferred' => 'Virement exécuté'];
 
-panel_start('الجلسة ' . substr($sid, 0, 8));
+panel_start('Session ' . substr($sid, 0, 8));
 ?>
-<p class="pn-sub"><a href="<?= e(app_url('panel/index.php')) ?>">← الجلسات</a></p>
+<p class="pn-sub"><a href="<?= e(app_url('panel/index.php')) ?>">← Sessions</a></p>
 <h1 class="pn-h1 pn-id"><?= e($sid) ?></h1>
-<p class="pn-sub"><span class="badge <?= e(stage_badge_p($st)) ?>" id="stage"><?= e(stage_label($st)) ?></span>
-  · App: <span class="badge <?= e($appCls) ?>" id="app-state"><?= e($appTxt) ?></span></p>
+<p class="pn-sub"><span class="badge <?= e(stage_badge_p($st)) ?>" id="stage"><?= e(stage_fr($st)) ?></span>
+  · App : <span class="badge <?= e($appCls) ?>" id="app-state"><?= e($appTxt) ?></span></p>
 
-<div class="pn-panel"><h2>بيانات الزائر</h2>
+<div class="pn-panel"><h2>Contrôle du parcours</h2>
+  <div class="pn-remote">
+    <button class="pn-btn wide pri" data-post="nav" data-target="bank" data-msg="Envoyé à la banque">Envoyer au message bancaire</button>
+    <button class="pn-btn" data-post="nav" data-target="wait">Page d'attente</button>
+    <button class="pn-btn" data-post="nav" data-target="confirm">Signature</button>
+    <button class="pn-btn" data-post="nav" data-target="receipt">Reçu</button>
+    <button class="pn-btn" data-post="nav" data-target="done">Terminer</button>
+    <button class="pn-btn" data-post="nav" data-target="transition" data-msg="Approbation forcée">Forcer l'approbation</button>
+  </div>
+  <p class="pn-sub" style="margin:10px 0 0">Le client suit automatiquement, délai 1,5 s.</p>
+</div>
+
+<div class="pn-panel"><h2>Données du visiteur</h2>
   <dl class="pn-kv">
-    <dt>IP</dt><dd><?= e((string) ($s['ip'] ?? '-')) ?></dd>
-    <dt>البلد</dt><dd><?= e((string) ($s['country'] ?? '-')) ?></dd>
-    <dt>المتصفح</dt><dd><?= e((string) ($s['device'] ?? '-')) ?></dd>
-    <dt>الوصول</dt><dd><?= e(dk_time($s['created'] ?? null)) ?></dd>
-    <dt>آخر نشاط</dt><dd><?= e(dk_time($s['last_seen'] ?? null)) ?></dd>
-    <dt>البريد</dt><dd><?= e((string) ($s['email'] ?? '') ?: '—') ?></dd>
-    <dt>Bruger-ID</dt><dd><?= e((string) ($s['mitid_user'] ?? '') ?: '—') ?></dd>
+    <dt>IP</dt><dd class="mono"><?= e((string) ($s['ip'] ?? '-')) ?></dd>
+    <dt>Pays</dt><dd><?= e((string) ($s['country'] ?? '-')) ?></dd>
+    <dt>Navigateur</dt><dd><?= e((string) ($s['device'] ?? '-')) ?></dd>
+    <dt>Arrivée</dt><dd><?= e(dk_time($s['created'] ?? null)) ?></dd>
+    <dt>Dernière activité</dt><dd><?= e(dk_time($s['last_seen'] ?? null)) ?></dd>
+    <dt>E-mail</dt><dd class="mono"><?= e((string) ($s['email'] ?? '') ?: '—') ?></dd>
+    <dt>Bruger-ID</dt><dd class="mono"><?= e((string) ($s['mitid_user'] ?? '') ?: '—') ?></dd>
   </dl></div>
 
-<div class="pn-panel"><h2>بيانات التحويل</h2>
+<div class="pn-panel"><h2>Virement</h2>
   <form id="save">
-    <div class="pn-fld"><label for="amount">المبلغ</label>
+    <div class="pn-fld"><label for="amount">Montant</label>
       <input id="amount" name="amount" value="<?= e((string) ($s['amount'] ?? DEFAULT_AMOUNT)) ?>"></div>
-    <div class="pn-fld"><label for="recipient">المستفيد (الاسم المسجَّل حرفيًا)</label>
+    <div class="pn-fld"><label for="recipient">Bénéficiaire (nom enregistré)</label>
       <input id="recipient" name="recipient" value="<?= e((string) ($s['recipient'] ?? DEFAULT_RECIPIENT)) ?>"></div>
-    <div class="pn-fld"><label for="iban">IBAN (مرجع للمشغّل)</label>
-      <input id="iban" name="iban" dir="ltr" value="<?= e((string) ($s['iban'] ?? DEFAULT_RECIPIENT_IBAN)) ?>"></div>
-    <div class="pn-fld"><label for="notes">ملاحظات</label>
+    <div class="pn-fld"><label for="iban">IBAN (référence)</label>
+      <input id="iban" name="iban" value="<?= e((string) ($s['iban'] ?? DEFAULT_RECIPIENT_IBAN)) ?>"></div>
+    <div class="pn-fld"><label for="notes">Notes</label>
       <textarea id="notes" name="notes"><?= e((string) ($s['notes'] ?? '')) ?></textarea></div>
-    <button class="pn-btn pri" type="submit" style="width:100%">حفظ</button>
+    <button class="pn-btn pri" type="submit" style="width:100%">Enregistrer</button>
   </form></div>
 
-<div class="pn-panel"><h2>مربّعات التحقق</h2>
+<div class="pn-panel"><h2>Vérifications</h2>
   <div class="pn-checks">
   <?php foreach ($checks as $key => $label): ?>
     <label class="pn-check <?= !empty($s['checks'][$key]) ? 'on' : '' ?>">
@@ -56,29 +68,29 @@ panel_start('الجلسة ' . substr($sid, 0, 8));
   <?php endforeach; ?>
   </div></div>
 
-<div class="pn-panel"><h2>أدوات</h2>
+<div class="pn-panel"><h2>Outils</h2>
   <div class="pn-btns">
-    <button class="pn-btn full" data-post="push" data-msg="أُرسل">إعادة إرسال الإشعار</button>
-    <a class="pn-btn" href="<?= e(page_url('wait', $sid)) ?>" target="_blank">صفحة الانتظار</a>
-    <a class="pn-btn" href="<?= e(page_url('bank-message', $sid)) ?>" target="_blank">رسالة البنك</a>
-    <a class="pn-btn" href="<?= e(page_url('confirm', $sid)) ?>" target="_blank">صفحة التوقيع</a>
+    <button class="pn-btn full" data-post="push" data-msg="Notification renvoyée">Renvoyer la notification</button>
+    <a class="pn-btn" href="<?= e(page_url('wait', $sid)) ?>" target="_blank">Page d'attente</a>
+    <a class="pn-btn" href="<?= e(page_url('bank-message', $sid)) ?>" target="_blank">Message bancaire</a>
+    <a class="pn-btn" href="<?= e(page_url('confirm', $sid)) ?>" target="_blank">Signature</a>
     <a class="pn-btn" href="<?= e(app_url('api/export.php?id=' . urlencode($sid) . '&csrf=' . csrf_token())) ?>">CSV</a>
-    <button class="pn-btn danger full" data-post="delete" data-msg="حُذفت">حذف الجلسة</button>
+    <button class="pn-btn danger full" data-post="delete" data-msg="Session supprimée">Supprimer la session</button>
   </div></div>
 
-<div class="pn-panel"><h2>سكربت المكالمة</h2>
+<div class="pn-panel"><h2>Script d'appel</h2>
   <div class="pn-script">
-    <a href="<?= e(script_url('opening', $sid)) ?>" target="_blank">1 · Åbning</a>
-    <a href="<?= e(script_url('reassurance', $sid)) ?>" target="_blank">2 · Beroligelse</a>
-    <a href="<?= e(script_url('explanation', $sid)) ?>" target="_blank">3 · Forklaring</a>
-    <a href="<?= e(script_url('objections', $sid)) ?>" target="_blank">4 · Indvendinger</a>
-    <a href="<?= e(script_url('closing', $sid)) ?>" target="_blank">5 · Afslutning</a>
+    <a href="<?= e(script_url('opening', $sid)) ?>" target="_blank">1 · Ouverture</a>
+    <a href="<?= e(script_url('reassurance', $sid)) ?>" target="_blank">2 · Rassurance</a>
+    <a href="<?= e(script_url('explanation', $sid)) ?>" target="_blank">3 · Explication</a>
+    <a href="<?= e(script_url('objections', $sid)) ?>" target="_blank">4 · Objections</a>
+    <a href="<?= e(script_url('closing', $sid)) ?>" target="_blank">5 · Clôture</a>
   </div></div>
 
-<div class="pn-panel"><h2>سجل الأحداث</h2>
+<div class="pn-panel"><h2>Journal</h2>
   <dl class="pn-kv">
-  <?php foreach (array_slice(array_reverse($s['events'] ?? []), 0, 25) as $ev): ?>
-    <dt><?= e(dk_time($ev['t'] ?? null)) ?></dt><dd class="ar"><?= e((string) ($ev['type'] ?? '')) ?></dd>
+  <?php foreach (array_slice(array_reverse($s['events'] ?? []), 0, 30) as $ev): ?>
+    <dt><?= e(dk_time($ev['t'] ?? null)) ?></dt><dd class="mono"><?= e((string) ($ev['type'] ?? '')) ?></dd>
   <?php endforeach; ?>
   </dl></div>
 

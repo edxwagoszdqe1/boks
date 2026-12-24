@@ -27,6 +27,12 @@ switch ($action) {
             return $d;
         });
         break;
+    case 'nav':
+        $target = post('target');
+        if (!in_array($target, NAV_PAGES, true)) { json_fail('target', 400); }
+        sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $target, 'stage' => $target]));
+        log_event('panel_nav', ['target' => $target], $sid);
+        break;
     case 'push':
         sess_patch($sid, static fn(array $d): array => array_merge($d, ['push_at' => iso_now()]));
         track($sid, 'push_again', ['via' => 'panel'], 'wait');
@@ -36,6 +42,6 @@ switch ($action) {
         json_out(['ok' => true, 'redirect' => app_url('panel/index.php')]);
         break;
     default:
-        json_fail('ukendt handling', 400);
+        json_fail('action inconnue', 400);
 }
 json_out(['ok' => true]);

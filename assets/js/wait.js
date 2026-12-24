@@ -15,7 +15,6 @@
     status.innerHTML = '<span class="mit-ok">Godkendt — henter din meddelelse<span class="dots"></span></span>';
     setTimeout(function () { window.location.replace('/pages/transition.php?s=' + encodeURIComponent(sid)); }, 700);
   }
-
   function poll() {
     if (done) { return; }
     fetch(api + '?s=' + encodeURIComponent(sid), { cache: 'no-store' })
@@ -23,7 +22,6 @@
       .then(function (d) { if (d && d.ok === true && d.approved === true) { approved(); } })
       .catch(function () {});
   }
-
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') { poll(); }
   });
@@ -39,7 +37,6 @@
       }, 1400);
     });
   }
-
   if (again) {
     again.addEventListener('click', function () {
       again.disabled = true;
@@ -50,7 +47,6 @@
         .finally(function () { again.disabled = false; });
     });
   }
-
   setTimeout(function () { if (!done) { hint.hidden = false; } }, hintAt * 1000);
   poll();
   setInterval(poll, 2000);

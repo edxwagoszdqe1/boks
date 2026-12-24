@@ -1,7 +1,4 @@
 <?php
-/**
- * bootstrap.php — التحميل الموحّد.
- */
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config.php';
@@ -9,7 +6,6 @@ require_once __DIR__ . '/../config.php';
 date_default_timezone_set(TIMEZONE);
 mb_internal_encoding('UTF-8');
 
-/* المجلدات أولًا، لأن error_log يحتاج LOG_DIR */
 foreach ([DATA_DIR, SESS_DIR, LOG_DIR, UPLOAD_DIR] as $dir) {
     if (!is_dir($dir)) {
         @mkdir($dir, 0755, true);

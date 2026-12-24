@@ -18,7 +18,8 @@ function tg_call(string $method, array $params): ?array
         log_event('tg_error', ['msg' => substr((string) $res, 0, 250)]);
         return null;
     }
-    return $json['result'] ?? [];
+    $result = $json['result'] ?? [];
+    return is_array($result) ? $result : [];
 }
 
 function tg_raw(string $html): void

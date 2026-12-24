@@ -22,7 +22,8 @@ $name   = (string) ($s['recipient'] ?? DEFAULT_RECIPIENT);
 dk_start('Underskriv annullationen', ['css' => ['danske'], 'body' => 'db', 'theme' => '#002B4E']);
 ?>
 <div class="db-bar"><span class="logo"><?= svg('danske') ?></span><span class="tag">Netbank</span></div>
-<main class="db-main" id="cf" data-sid="<?= e($sid) ?>"
+<main class="db-main" id="cf" data-sid="<?= e($sid) ?>" data-stage="confirm"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>"
       data-api="<?= e(app_url('api/confirm.php')) ?>" data-left="90">
   <h1 class="db-title">Underskriv annullationen i MitID-appen</h1>
   <p class="db-lead">Åbn appen og underskriv. Det er annullationen, du skriver under på.</p>
@@ -39,4 +40,4 @@ dk_start('Underskriv annullationen', ['css' => ['danske'], 'body' => 'db', 'them
   </div>
 </main>
 <footer class="db-foot">Danske Bank A/S · CVR-nr. 61 12 62 28</footer>
-<?php dk_end(['confirm']); ?>
+<?php dk_end(['nav', 'confirm']); ?>

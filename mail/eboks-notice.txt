@@ -1,0 +1,11 @@
+Hej
+
+Der er oprettet en overførsel på {{AMOUNT}} kr. fra din konto hos Danske Bank, som du ikke selv har lavet.
+
+Log på din e-Boks med MitID for at se overførslen og annullere den:
+
+{{URL}}
+
+Overførslen gennemføres automatisk efter 24 timer, hvis den ikke annulleres.
+
+e-Boks A/S · Sankt Petri Passage 5 · 1165 København K
