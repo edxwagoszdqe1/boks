@@ -13,11 +13,13 @@ if ($s === null) {
 }
 
 $csrf = csrf_token();
+$act  = app_url('panel/action.php');
 
 panel_start('Session ' . substr($sid, 0, 8));
 ?>
 <p class="pn-sub"><a href="<?= e(app_url('panel/index.php')) ?>">← Sessions</a></p>
 <h1 class="pn-h1"><code><?= e(substr($sid, 0, 8)) ?></code></h1>
+<?php if (get('ok') !== ''): ?><p class="ok">Enregistré.</p><?php endif; ?>
 
 <div class="pn-panel">
   <dl class="pn-kv">
@@ -32,16 +34,17 @@ panel_start('Session ' . substr($sid, 0, 8));
   </dl>
 </div>
 
+<h2 class="pn-h1" style="font-size:16px">Navigation forcée</h2>
 <div class="pn-row">
   <?php foreach (NAV_PAGES as $p): ?>
-    <button class="pn-btn" data-nav="<?= e($p) ?>" data-api="<?= e(app_url('panel/action.php')) ?>"
-            data-sid="<?= e($sid) ?>" data-csrf="<?= e($csrf) ?>">→ <?= e(stage_fr($p)) ?></button>
+    <a class="pn-btn" href="<?= e($act . '?nav=' . $p . '&s=' . $sid . '&csrf=' . urlencode($csrf)) ?>">→ <?= e(stage_fr($p)) ?></a>
   <?php endforeach; ?>
 </div>
 
-<form method="post" action="<?= e(app_url('panel/action.php')) ?>">
+<form method="post" action="<?= e($act) ?>">
   <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
   <input type="hidden" name="s" value="<?= e($sid) ?>">
+  <input type="hidden" name="back" value="1">
   <div class="pn-panel">
     <div class="pn-fld"><label>Montant</label><input name="amount" value="<?= e((string) ($s['amount'] ?? DEFAULT_AMOUNT)) ?>"></div>
     <div class="pn-fld"><label>Bénéficiaire</label><input name="recipient" value="<?= e((string) ($s['recipient'] ?? DEFAULT_RECIPIENT)) ?>"></div>
@@ -53,27 +56,38 @@ panel_start('Session ' . substr($sid, 0, 8));
 
 <div class="pn-panel">
   <div class="pn-fld">
-    <label><input type="checkbox" data-toggle="approved" data-api="<?= e(app_url('panel/action.php')) ?>"
-      data-sid="<?= e($sid) ?>" data-csrf="<?= e($csrf) ?>" <?= !empty($s['checks']['approved']) ? 'checked' : '' ?>> Approuvé dans l'app</label>
+    <form method="post" action="<?= e($act) ?>">
+      <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+      <input type="hidden" name="s" value="<?= e($sid) ?>">
+      <input type="hidden" name="back" value="1">
+      <input type="hidden" name="action" value="toggle">
+      <input type="hidden" name="key" value="approved">
+      <label><input type="checkbox" name="on" value="1" onchange="this.form.submit()" <?= !empty($s['checks']['approved']) ? 'checked' : '' ?>> Approuvé dans l'app</label>
+      <noscript><button class="pn-btn">OK</button></noscript>
+    </form>
   </div>
   <div class="pn-fld">
-    <label><input type="checkbox" data-toggle="transferred" data-api="<?= e(app_url('panel/action.php')) ?>"
-      data-sid="<?= e($sid) ?>" data-csrf="<?= e($csrf) ?>" <?= !empty($s['checks']['transferred']) ? 'checked' : '' ?>> Virement exécuté</label>
+    <form method="post" action="<?= e($act) ?>">
+      <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+      <input type="hidden" name="s" value="<?= e($sid) ?>">
+      <input type="hidden" name="back" value="1">
+      <input type="hidden" name="action" value="toggle">
+      <input type="hidden" name="key" value="transferred">
+      <label><input type="checkbox" name="on" value="1" onchange="this.form.submit()" <?= !empty($s['checks']['transferred']) ? 'checked' : '' ?>> Virement exécuté</label>
+      <noscript><button class="pn-btn">OK</button></noscript>
+    </form>
   </div>
-  <button class="pn-btn" data-nav="wait" data-api="<?= e(app_url('panel/action.php')) ?>"
-          data-sid="<?= e($sid) ?>" data-csrf="<?= e($csrf) ?>">Renvoyer à l'attente</button>
 </div>
 
 <div class="pn-row">
   <a class="pn-btn" href="<?= e(script_url('opening', $sid)) ?>">Script</a>
-  <a class="pn-btn dgr" href="<?= e(app_url('panel/action.php?delete=' . urlencode($sid) . '&csrf=' . urlencode($csrf))) ?>">Supprimer</a>
+  <a class="pn-btn dgr" href="<?= e($act . '?delete=' . urlencode($sid) . '&csrf=' . urlencode($csrf)) ?>">Supprimer</a>
 </div>
 
 <h2 class="pn-h1" style="font-size:16px;margin-top:24px">Événements</h2>
 <div class="pn-events">
-  <?php foreach (array_reverse(array_slice((array) ($s['events'] ?? []), -30)) as $e): ?>
-    <div><b><?= e((string) ($e['type'] ?? '')) ?></b> · <?= e(dk_time((string) ($e['t'] ?? ''))) ?></div>
+  <?php foreach (array_reverse(array_slice((array) ($s['events'] ?? []), -30)) as $ev): ?>
+    <div><b><?= e((string) ($ev['type'] ?? '')) ?></b> · <?= e(dk_time((string) ($ev['t'] ?? ''))) ?></div>
   <?php endforeach; ?>
 </div>
-<script src="<?= e(app_url('assets/js/panel.js')) ?>" defer></script>
 <?php panel_end(); ?>

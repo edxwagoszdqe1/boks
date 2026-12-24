@@ -3,11 +3,25 @@ declare(strict_types=1);
 require_once __DIR__ . '/../inc/bootstrap.php';
 auth_require();
 
-/* حذف عبر GET */
+$back = static fn(string $sid): string => app_url('panel/session.php?id=' . urlencode($sid));
+
+/* حذف */
 if (isset($_GET['delete'])) {
     $sid = get('delete');
     if (valid_sid($sid) && csrf_ok()) { sess_delete($sid); }
     redirect(app_url('panel/index.php'));
+}
+
+/* تنقّل عبر رابط GET */
+if (isset($_GET['nav'])) {
+    $sid    = get('s');
+    $target = get('nav');
+    if (valid_sid($sid) && csrf_ok() && in_array($target, NAV_PAGES, true)) {
+        sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $target, 'stage' => $target]));
+        log_event('panel_nav', ['target' => $target], $sid);
+        redirect($back($sid) . '&ok=nav');
+    }
+    redirect(valid_sid($sid) ? $back($sid) : app_url('panel/index.php'));
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { json_fail('method', 405); }
@@ -16,6 +30,8 @@ if (!csrf_ok()) { json_fail('csrf', 419); }
 $sid    = post('s');
 $action = post('action');
 if (!valid_sid($sid) || sess_read($sid) === null) { json_fail('session', 404); }
+
+$redirect = post('back') !== '';
 
 switch ($action) {
     case 'save':
@@ -39,13 +55,6 @@ switch ($action) {
         log_event('panel_toggle', ['key' => $key, 'on' => $on], $sid);
         break;
 
-    case 'nav':
-        $target = post('target');
-        if (!in_array($target, NAV_PAGES, true)) { json_fail('target', 400); }
-        sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $target, 'stage' => $target]));
-        log_event('panel_nav', ['target' => $target], $sid);
-        break;
-
     case 'push':
         sess_patch($sid, static fn(array $d): array => array_merge($d, ['push_at' => iso_now()]));
         track($sid, 'push_again', ['via' => 'panel'], 'wait');
@@ -53,6 +62,7 @@ switch ($action) {
 
     case 'delete':
         sess_delete($sid);
+        if ($redirect) { redirect(app_url('panel/index.php')); }
         json_out(['ok' => true, 'redirect' => app_url('panel/index.php')]);
         break;
 
@@ -60,4 +70,5 @@ switch ($action) {
         json_fail('action inconnue', 400);
 }
 
+if ($redirect) { redirect($back($sid) . '&ok=save'); }
 json_out(['ok' => true]);
