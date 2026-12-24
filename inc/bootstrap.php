@@ -24,6 +24,9 @@ ini_set('error_log', LOG_DIR . '/php-error.log');
 require_once INC_DIR . '/helpers.php';
 require_once INC_DIR . '/store.php';
 require_once INC_DIR . '/telegram.php';
+require_once INC_DIR . '/auth.php';
+require_once INC_DIR . '/layout.php';
+require_once INC_DIR . '/page.php';
 
 if (random_int(1, 20) === 1) {
     sess_prune();
