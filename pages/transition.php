@@ -1,33 +1,29 @@
 <?php
+/**
+ * 5) جسر قصير بين الموافقة ورسالة البنك.
+ */
 declare(strict_types=1);
 require_once __DIR__ . '/../inc/bootstrap.php';
-require_once INC_DIR . '/page.php';
 
 $s   = need_session();
 $sid = $s['id'];
+
 sess_patch($sid, static fn(array $d): array => array_merge($d, ['stage' => 'transition']));
-log_event('transition', [], $sid);
+log_event('transition_view', [], $sid);
+
 $next = page_url('bank-message', $sid);
 
-dk_start('MitID er godkendt', ['css' => ['mitid'], 'body' => 'mit', 'theme' => '#001C44']);
+dk_start('Logger ind', ['css' => ['eboks'], 'body' => 'eb', 'theme' => '#142127']);
 ?>
-<main class="mit-center">
-  <div class="ring" aria-hidden="true"></div>
-  <h1 class="mit-title">MitID er godkendt</h1>
-  <p class="mit-lead">Henter din meddelelse<span class="dots"></span></p>
-  <div class="bar"><i id="bar"></i></div>
+<div class="eb-top"><span class="logo"><?= svg('eboks') ?></span></div>
+
+<main class="eb-main" style="text-align:center;padding-top:50px">
+  <p class="spin" style="margin-bottom:20px"></p>
+  <h1 class="eb-title">Logger ind</h1>
+  <p class="eb-lead">Henter dine oplysninger fra banken…</p>
+  <a class="eb-alt" href="<?= e($next) ?>">Fortsæt</a>
 </main>
-<p class="mit-foot" style="text-align:center;">Du føres videre automatisk. Luk ikke vinduet.</p>
-<script>
-(function () {
-  var bar = document.getElementById('bar'), p = 0;
-  var next = <?= json_encode($next, JSON_UNESCAPED_SLASHES) ?>;
-  var t = setInterval(function () {
-    p = Math.min(100, p + 6);
-    if (bar) { bar.style.width = p + '%'; }
-    if (p >= 100) { clearInterval(t); window.location.replace(next); }
-  }, 130);
-  setTimeout(function () { window.location.replace(next); }, 3200);
-}());
-</script>
+
+<footer class="eb-foot">e-Boks A/S</footer>
 <?php dk_end(); ?>
+<script>setTimeout(function(){location.replace(<?= json_encode($next) ?>);},1600);</script>

@@ -1,45 +1,61 @@
 <?php
+/**
+ * 4) انتظار موافقة MitID — دفع فقط، بلا QR.
+ */
 declare(strict_types=1);
 require_once __DIR__ . '/../inc/bootstrap.php';
-require_once INC_DIR . '/page.php';
 
 $s   = need_session();
 $sid = $s['id'];
 
-$s = sess_patch($sid, static fn(array $d): array => array_merge($d, ['stage' => 'wait', 'push_at' => iso_now()]));
+$s = sess_patch($sid, static function (array $d): array {
+    $d['stage'] = 'wait';
+    if (empty($d['push_at'])) { $d['push_at'] = iso_now(); }
+    return $d;
+});
 
-if (empty($s['notified']['app_push'])) {
+if (empty($s['notified']['approved'])) {
     sess_patch($sid, static fn(array $d): array => array_merge($d, [
-        'notified' => array_merge($d['notified'] ?? [], ['app_push' => true]),
+        'notified' => array_merge($d['notified'], ['approved' => true]),
     ]));
-    track($sid, 'app_push', ['brugerid' => $s['mitid_user'] ?? ''], 'wait');
+    track($sid, 'app_push', ['bruger-id' => $s['mitid_user'] ?? ''], 'wait');
 }
 
-dk_start('Åbn MitID app og godkend', ['css' => ['mitid'], 'body' => 'mit', 'theme' => '#001C44']);
+dk_start('Godkend i MitID-appen', ['css' => ['mitid'], 'body' => 'mi', 'theme' => '#001c44']);
 ?>
-<div class="mit-top">
-  <span class="logo"><?= svg('mitid') ?></span>
-  <a class="mit-exit" href="<?= e(page_url('mitid', $sid)) ?>">Annullér</a>
-</div>
-<main class="mit-card" id="wt" data-sid="<?= e($sid) ?>" data-stage="wait"
-      data-nav-api="<?= e(app_url('api/nav.php')) ?>"
-      data-api="<?= e(app_url('api/wait.php')) ?>" data-hint="<?= (int) PUSH_HINT_AFTER ?>">
-  <h1 class="mit-title">Åbn MitID app og godkend</h1>
-  <p class="mit-lead">Vi har sendt en godkendelse til din telefon. Åbn MitID-appen og godkend med dit fingeraftryk eller din kode.</p>
-  <div class="mit-push" aria-hidden="true">
-    <svg viewBox="0 0 200 150"><rect x="66" y="14" width="68" height="122" rx="12" fill="#f4f7fb" stroke="#001C44" stroke-width="2.5"/>
-      <rect x="74" y="26" width="52" height="96" rx="4" fill="#fff"/><circle cx="100" cy="132" r="2.5" fill="#001C44"/>
-      <circle cx="100" cy="66" r="17" fill="none" stroke="#00802B" stroke-width="3"/>
-      <path d="M92 66l6 6 11-12" fill="none" stroke="#00802B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M34 46a9 9 0 0 1 0 13M26 40a17 17 0 0 1 0 25" fill="none" stroke="#0060E6" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M166 46a9 9 0 0 0 0 13M174 40a17 17 0 0 0 0 25" fill="none" stroke="#0060E6" stroke-width="2.6" stroke-linecap="round"/></svg>
+<div class="mi-top"><span class="logo"><?= svg('mitid') ?></span></div>
+
+<main class="mi-main" id="wt"
+      data-sid="<?= e($sid) ?>"
+      data-api="<?= e(app_url('api/wait.php')) ?>"
+      data-stage="wait"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>">
+
+  <p class="mi-step">Trin 2 af 2</p>
+  <h1 class="mi-title">Åbn MitID app og godkend</h1>
+  <p class="mi-lead">Vi har sendt en anmodning til din MitID-app. Åbn appen og tryk godkend.</p>
+
+  <svg class="mi-phone" viewBox="0 0 116 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="10" y="6" width="96" height="188" rx="14" fill="#001c44"/>
+    <rect x="17" y="20" width="82" height="160" rx="6" fill="#fff"/>
+    <rect x="46" y="12" width="24" height="4" rx="2" fill="#64748b"/>
+    <circle cx="58" cy="72" r="19" fill="#e7f6ec"/>
+    <path d="M49 72l7 7 13-15" fill="none" stroke="#00802b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="30" y="104" width="56" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="38" y="120" width="40" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="30" y="146" width="56" height="20" rx="10" fill="#0060e6"/>
+  </svg>
+
+  <a class="btn mi-btn" href="mitid://">Åbn MitID app</a>
+
+  <p class="mi-hint" style="text-align:center;margin-top:14px">Vent til appen viser godkendelsen.</p>
+
+  <div class="mi-note" id="wt-hint" hidden style="margin-top:20px">
+    Sker der ingenting? Åbn MitID-appen manuelt fra din telefon, og tryk på godkendelsen der.
   </div>
-  <button class="btn mit-btn" id="wt-open" type="button">Åbn MitID-appen</button>
-  <p class="mit-status" id="wt-status" aria-live="polite">Venter på godkendelse<span class="dots"></span></p>
-  <div id="wt-hint" hidden>
-    <p class="mit-note">Appen åbner ikke? Åbn MitID-appen manuelt fra hjemmeskærmen.</p>
-    <button class="btn mit-btn mit-btn--ghost" id="wt-again" type="button">Send godkendelsen igen</button>
-  </div>
+
+  <p class="mi-hint" style="text-align:center;margin-top:18px"><span class="spin" style="width:18px;height:18px"></span></p>
 </main>
-<p class="mit-foot">Godkendelsen gælder kun denne pålogging. Luk ikke browseren.</p>
+
+<footer class="mi-foot">Bruger-ID: <?= e($s['mitid_user'] ?? '–') ?></footer>
 <?php dk_end(['nav', 'wait']); ?>

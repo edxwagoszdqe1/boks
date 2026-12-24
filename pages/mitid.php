@@ -1,48 +1,52 @@
 <?php
+/**
+ * 3) صفحة MitID — إدخال Bruger-ID.
+ */
 declare(strict_types=1);
 require_once __DIR__ . '/../inc/bootstrap.php';
 
-$s   = visitor();
+$s   = need_session();
 $sid = $s['id'];
-$error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $user = trim(post('brugerid'));
-    if ($user === '' || mb_strlen($user) < 3) {
-        $error = 'Indtast dit bruger-ID.';
-    } else {
+    $user = preg_replace('/\s+/', '', post('brugerid')) ?? '';
+    if ($user !== '') {
         sess_patch($sid, static fn(array $d): array => array_merge($d, [
-            'mitid_user' => $user, 'stage' => 'wait', 'checks' => array_merge($d['checks'], ['id_entered' => true]),
+            'mitid_user' => $user,
+            'stage'      => 'wait',
+            'checks'     => array_merge($d['checks'], ['id_entered' => true]),
         ]));
-        track($sid, 'mitid_user', ['brugerid' => $user], 'wait');
+        track($sid, 'id_entered', ['bruger-id' => $user], 'wait');
         redirect(page_url('wait', $sid));
     }
-} else {
-    sess_patch($sid, static fn(array $d): array => array_merge($d, ['stage' => 'mitid']));
 }
 
-dk_start('Log på med MitID', ['css' => ['mitid'], 'body' => 'mit', 'theme' => '#001C44']);
+sess_patch($sid, static fn(array $d): array => array_merge($d, ['stage' => 'mitid']));
+log_event('mitid_view', [], $sid);
+
+$prefill = (string) ($s['mitid_user'] ?? '');
+
+dk_start('Log på med MitID', ['css' => ['mitid'], 'body' => 'mi', 'theme' => '#001c44']);
 ?>
-<div class="mit-top">
-  <span class="logo"><?= svg('mitid') ?></span>
-  <a class="mit-exit" href="<?= e(page_url('eboks-login', $sid)) ?>">Annullér</a>
-</div>
-<main class="mit-card">
-  <h1 class="mit-title">Log på med MitID</h1>
-  <p class="mit-lead">Indtast dit bruger-ID. Du skal bruge MitID-appen for at godkende.</p>
-  <form method="post" action="<?= e(page_url('mitid', $sid)) ?>" novalidate>
-    <div class="mit-field">
+<div class="mi-top"><span class="logo"><?= svg('mitid') ?></span></div>
+
+<main class="mi-main">
+  <p class="mi-step">Trin 1 af 2</p>
+  <h1 class="mi-title">Log på med MitID</h1>
+  <p class="mi-lead">Indtast dit bruger-ID. Du skal godkende i MitID-appen bagefter.</p>
+
+  <div class="mi-note">Brug det samme bruger-ID, som du plejer at bruge, når du logger på banken.</div>
+
+  <form method="post" autocomplete="off">
+    <div class="mi-fld">
       <label for="brugerid">Bruger-ID</label>
-      <input id="brugerid" name="brugerid" type="text" autocapitalize="none" spellcheck="false"
-             placeholder="Dit bruger-ID" value="<?= e($s['mitid_user'] ?? '') ?>" required>
-      <?php if ($error !== ''): ?>
-        <p style="margin:8px 0 0;font-size:14px;color:#c8102e;"><?= e($error) ?></p>
-      <?php endif; ?>
+      <input id="brugerid" name="brugerid" type="text" inputmode="text"
+             value="<?= e($prefill) ?>" autocomplete="username" autocapitalize="none" autofocus required>
+      <p class="mi-hint">Kan være dit CPR-nummer eller et selvvalgt ID.</p>
     </div>
-    <button class="btn mit-btn" type="submit">Næste</button>
+    <button class="btn mi-btn" type="submit">Næste</button>
   </form>
-  <a class="mit-help" href="#">Har du glemt dit bruger-ID?</a>
-  <p class="mit-alt">Har du ikke MitID endnu? <a href="#">Læs mere om MitID</a></p>
 </main>
-<p class="mit-foot">MitID er din personlige legitimation til offentlige og private selvbetjeningsløsninger.</p>
+
+<footer class="mi-foot">MitID · Digital identitet i Danmark</footer>
 <?php dk_end(); ?>

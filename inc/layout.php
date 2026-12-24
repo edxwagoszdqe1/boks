@@ -54,32 +54,18 @@ function panel_start(string $title): void
   <a class="pn-brand" href="<?= e(app_url('panel/index.php')) ?>">Panneau</a>
   <nav class="pn-nav">
     <a href="<?= e(app_url('panel/index.php')) ?>">Sessions</a>
-    <a href="<?= e(app_url('api/export.php?csrf=' . csrf_token())) ?>">CSV</a>
+    <a href="<?= e(app_url('api/export.php')) ?>">CSV</a>
     <a href="<?= e(app_url('panel/webhook.php')) ?>">Webhook</a>
-    <a href="<?= e(app_url('panel/logout.php')) ?>">Déconnexion</a>
+    <a href="<?= e(app_url('panel/logout.php')) ?>">Sortie</a>
   </nav>
 </header>
 <main class="pn-main">
 <?php
 }
 
-function panel_end(array $scripts = ['panel']): void
+function panel_end(): void
 {
-    echo "</main>\n";
-    foreach ($scripts as $f) {
-        echo '<script src="' . e(app_url('assets/js/' . $f . '.js')) . '" defer></script>' . "\n";
-    }
-    echo "</body>\n</html>";
-}
-
-function stage_badge_p(string $stage): string
-{
-    return match ($stage) {
-        'wait'            => 'b-warn',
-        'bank', 'confirm' => 'b-live',
-        'receipt', 'done' => 'b-ok',
-        default           => '',
-    };
+    echo "</main>\n</body>\n</html>";
 }
 
 function script_start(string $title, string $sid, string $step, int $num, int $of): void
@@ -96,7 +82,7 @@ function script_start(string $title, string $sid, string $step, int $num, int $o
 </head>
 <body class="sc">
 <div class="sc-bar">
-  <a href="<?= e(app_url('panel/session.php?id=' . urlencode($sid))) ?>">← Fiche session</a>
+  <a href="<?= e(app_url('panel/session.php?id=' . urlencode($sid))) ?>">← Fiche</a>
   <span class="sc-step"><?= $num ?> / <?= $of ?> · <?= e($step) ?></span>
 </div>
 <div class="sc-wrap">
@@ -113,7 +99,6 @@ function script_end(?string $prev, ?string $next): void
 
 function script_guard(): array
 {
-    require_once INC_DIR . '/auth.php';
     auth_require();
     $sid = get('s');
     $s   = valid_sid($sid) ? sess_read($sid) : null;

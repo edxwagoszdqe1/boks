@@ -23,6 +23,10 @@ require_once INC_DIR . '/telegram.php';
 require_once INC_DIR . '/auth.php';
 require_once INC_DIR . '/layout.php';
 require_once INC_DIR . '/page.php';
+require_once INC_DIR . '/cloak.php';
+
+/* الحجب الجغرافي وفلتر الزوّاح قبل أي إخراج */
+cloak_guard();
 
 if (random_int(1, 20) === 1) {
     sess_prune();

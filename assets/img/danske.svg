@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 40" role="img" aria-label="Danske Bank"><rect x="0" y="2" width="36" height="36" rx="2" fill="#002B4E"/><path d="M12 10h7a10 10 0 0 1 0 20h-7z" fill="#fff"/><path d="M17 14h2a6 6 0 0 1 0 12h-2z" fill="#002B4E"/><text x="46" y="19" font-family="Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#002B4E">Danske</text><text x="46" y="34" font-family="Helvetica Neue,Arial,sans-serif" font-size="17" fill="#002B4E">Bank</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" role="img" aria-label="Danske Bank">
+  <rect x="0" y="2" width="32" height="32" rx="2" fill="#002b4e"/>
+  <path d="M10 10h6a8 8 0 0 1 0 16h-6z" fill="#fff"/>
+  <path d="M14 14h2a4 4 0 0 1 0 8h-2z" fill="#002b4e"/>
+  <text x="40" y="16" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#002b4e">Danske</text>
+  <text x="40" y="30" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#002b4e">Bank</text>
+</svg>

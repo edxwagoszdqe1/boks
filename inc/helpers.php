@@ -109,10 +109,13 @@ function valid_sid(?string $sid): bool
     return is_string($sid) && preg_match('/^[a-f0-9]{32}$/', $sid) === 1;
 }
 
+/** يحترم X-Forwarded-Proto خلف وكيل عكسي */
 function is_https(): bool
 {
     $proto = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
-    if ($proto !== '') { return $proto === 'https'; }
+    if ($proto !== '') {
+        return $proto === 'https';
+    }
     return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
 }
@@ -124,7 +127,8 @@ function base_url(): string
     $root = str_replace('\\', '/', (string) realpath(BASE_DIR));
     $doc  = str_replace('\\', '/', (string) realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? '')));
     $path = ($doc !== '' && str_starts_with($root, $doc)) ? substr($root, strlen($doc)) : '';
-    $base = (is_https() ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim($path, '/');
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
+    $base = (is_https() ? 'https://' : 'http://') . $host . rtrim($path, '/');
     return $base;
 }
 
@@ -149,21 +153,23 @@ function json_out(array $data, int $code = 200): void
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
-    header('Cache-Control: no-store, no-cache, must-revalidate');
-    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-function json_fail(string $message, int $code = 400): void
+function json_fail(string $error, int $code = 400): void
 {
-    json_out(['ok' => false, 'error' => $message], $code);
+    json_out(['ok' => false, 'error' => $error], $code);
 }
 
+/** شعار SVG مضمّن */
 function svg(string $name, string $class = ''): string
 {
     static $cache = [];
+    $name = preg_replace('/[^a-z0-9-]/', '', strtolower($name)) ?? '';
     if (!isset($cache[$name])) {
-        $file = ASSET_DIR . '/img/' . basename($name) . '.svg';
+        $file = ASSET_DIR . '/img/' . $name . '.svg';
         $cache[$name] = is_file($file) ? (string) file_get_contents($file) : '';
     }
     $markup = $cache[$name];

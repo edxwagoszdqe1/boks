@@ -1,17 +1,23 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../../inc/bootstrap.php';
-require_once INC_DIR . '/layout.php';
 
-$s   = script_guard();
+$s = script_guard();
 $sid = $s['id'];
-$amount = (string) ($s['amount'] ?? DEFAULT_AMOUNT);
 
-script_start('Rassurance', $sid, 'Rassurance', 2, 5);
+script_start('Rassurer', $sid, 'Rassurer', 2, 5);
 ?>
-<h1>Rassurance</h1>
-<p class="sub">Dissiper l'inquiétude avant de demander quoi que ce soit.</p>
-<div class="sc-say">Pas de panique. <b>L'argent n'est pas parti</b> — le virement n'est pas exécuté.</div>
-<div class="sc-say">Il faut deux validations : d'abord une pour la connexion, ensuite une pour l'annulation. Les deux arrivent dans l'app, vous n'avez qu'à valider.</div>
-<p class="sc-hint">Le plus important : <b>demandez au client de garder le navigateur ouvert.</b></p>
+<h1>Rassurer</h1>
+<p class="sub">Retirez l'inquiétude avant de demander quoi que ce soit.</p>
+
+<div class="sc-say">
+  Aucune raison de paniquer. <b>Le compte est bloqué pour cette transaction</b> —
+  l'argent n'est pas encore parti.
+</div>
+
+<div class="sc-say">
+  Nous allons simplement l'annuler ensemble. Moins d'une minute, et tout revient en place.
+</div>
+
+<p class="sc-hint">Le plus important : <b>demandez au client de laisser le navigateur ouvert.</b> Onglet fermé = tout est à refaire.</p>
 <?php script_end(script_url('opening', $sid), script_url('explanation', $sid)); ?>
