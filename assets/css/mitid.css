@@ -1,0 +1,31 @@
+body.mit { background: #fff; color: var(--mit-navy); font-family: var(--mit-font);
+  display: flex; flex-direction: column; align-items: center; padding: 20px 18px 40px; }
+.mit-top { width: 100%; max-width: 400px; display: flex; align-items: center;
+  justify-content: space-between; padding: 4px 0 26px; }
+.mit-top .logo { width: 74px; }
+.mit-exit { font-size: 14px; text-decoration: none; }
+.mit-card { width: 100%; max-width: 400px; }
+.mit-title { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.25; }
+.mit-lead { margin: 0 0 26px; font-size: 15px; line-height: 1.5; color: #3c4d63; }
+.mit-field { margin-bottom: 20px; }
+.mit-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+.mit-field input { width: 100%; height: 52px; padding: 0 14px; border: 1px solid #b6c2d1;
+  border-radius: var(--mit-radius); font-size: 17px; }
+.mit-field input:focus { outline: none; border-color: var(--mit-blue); box-shadow: 0 0 0 2px rgba(0,96,230,.22); }
+.mit-btn { background: var(--mit-blue); color: #fff; border-radius: var(--mit-radius); height: 52px;
+  font-size: 17px; font-weight: 600; }
+.mit-help { display: inline-block; margin-top: 22px; font-size: 14px; color: var(--mit-blue); text-decoration: none; }
+.mit-alt { margin-top: 30px; padding-top: 20px; border-top: 1px solid #e3e8ef; font-size: 14px; color: #4a5a70; }
+.mit-alt a { color: var(--mit-blue); }
+.mit-foot { width: 100%; max-width: 400px; margin-top: auto; padding-top: 32px; font-size: 12px; color: #6b7a8d; }
+.mit-status { min-height: 24px; text-align: center; font-size: 14px; color: #4a5a70; margin: 14px 0 8px; }
+.mit-ok { color: var(--mit-green); font-weight: 600; }
+.mit-push { width: 100%; max-width: 230px; margin: 4px auto 20px; }
+.mit-push svg { width: 100%; height: auto; }
+.mit-note { font-size: 12.5px; line-height: 1.55; color: #6b7a8d; margin: 16px 0 10px; text-align: center; }
+.mit-btn--ghost { background: #fff; color: var(--mit-navy); border: 1px solid #c3ccd9; font-weight: 500; height: 46px; }
+.mit-center { width: 100%; max-width: 400px; text-align: center; padding-top: 48px; }
+.mit-center .ring { width: 52px; height: 52px; margin: 0 auto 24px; border-radius: 50%;
+  border: 3px solid #e3e8ef; border-top-color: var(--mit-green); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mit-center .bar { color: var(--mit-green); margin-top: 26px; }

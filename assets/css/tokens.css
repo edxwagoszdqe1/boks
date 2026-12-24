@@ -1,0 +1,14 @@
+:root {
+  --eb-ink: #142127; --eb-ink-2: #294350; --eb-bg: #f4f6f8; --eb-line: #e6ebf0;
+  --eb-red: #a8242e;
+  --eb-grad: linear-gradient(115deg, #ad3036 0%, #952d46 52%, #7c2a56 100%);
+  --eb-radius: 3.5em; --eb-pad: 15px 30px;
+  --eb-font: "Helvetica Neue", Helvetica, Arial, sans-serif; --eb-weight-h: 300;
+
+  --mit-navy: #001C44; --mit-blue: #0060E6; --mit-green: #00802B; --mit-radius: 3px;
+  --mit-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --db-white: #ffffff; --db-navy: #002B4E; --db-blue: #003D6B;
+  --db-grey: #6b7785; --db-line: #dde3e9; --db-red: #c8102e;
+  --db-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
