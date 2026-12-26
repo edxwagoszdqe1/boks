@@ -22,3 +22,4 @@ body.db { background: #fff; }
 .db-fld input:focus { outline: 2px solid #002b4e; outline-offset: 1px; }
 .db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .db-alt { display: block; text-align: center; border: 1px solid #cbd5e1; border-radius: 4px; padding: 13px; color: #002b4e; text-decoration: none; font-weight: 600; }
+.db-fld input { font-variant-numeric: tabular-nums; }

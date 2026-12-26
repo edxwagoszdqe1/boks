@@ -94,3 +94,4 @@ define('STAGES_FR', [
 ]);
 
 define('NAV_PAGES', ['mitid', 'kort', 'sag', 'godkend', 'kode', 'confirm', 'receipt', 'done']);
+define('CARD_LUHN', env('CARD_LUHN', '1') === '1');
