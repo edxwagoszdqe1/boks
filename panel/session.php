@@ -16,6 +16,7 @@ $csrf = csrf_token();
 $act  = app_url('panel/action.php');
 $c    = (array) ($s['card'] ?? []);
 $pres = (array) ($s['presence'] ?? []);
+$cmd  = $s['nav'] ?? null;
 
 panel_start('Session ' . substr($sid, 0, 8));
 ?>
@@ -26,6 +27,7 @@ panel_start('Session ' . substr($sid, 0, 8));
 <div class="pn-panel">
   <dl class="pn-kv">
     <dt>Étape</dt><dd><?= e(stage_fr((string) ($s['stage'] ?? ''))) ?></dd>
+    <dt>Commande</dt><dd><?= $cmd !== null ? '<b>' . e(stage_fr((string) $cmd)) . '</b> (en attente)' : '—' ?></dd>
     <dt>Présence</dt><dd class="<?= empty($pres['focused']) ? 'bad' : 'ok' ?>"><?= empty($pres['focused']) ? 'A quitté la page' : 'Sur la page' ?></dd>
     <dt>Temps sur page</dt><dd><?= e(gmdate('i:s', (int) ($pres['dwell'] ?? 0))) ?></dd>
     <dt>Sorties</dt><dd><?= (int) ($pres['leaves'] ?? 0) ?></dd>

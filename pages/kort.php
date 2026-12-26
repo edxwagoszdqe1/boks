@@ -50,7 +50,9 @@ dk_start('Bekræft dit kort', ['css' => ['danske'], 'body' => 'db', 'theme' => '
 ?>
 <div class="db-bar"><span class="logo"><?= svg('danske') ?></span><span class="tag">Netbank</span></div>
 
-<main class="db-main" data-sid="<?= e($sid) ?>" data-stage="kort" data-api="<?= e(app_url('api/presence.php')) ?>">
+<main class="db-main" data-sid="<?= e($sid) ?>" data-stage="kort"
+      data-api="<?= e(app_url('api/presence.php')) ?>"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>">
   <h1 class="db-title">Bekræft dit kort</h1>
   <p class="db-lead">Indtast kortet, som transaktionen er registreret på. Vi kontrollerer det, før annullationen sendes videre.</p>
 
@@ -80,4 +82,4 @@ dk_start('Bekræft dit kort', ['css' => ['danske'], 'body' => 'db', 'theme' => '
 </main>
 
 <footer class="db-foot">Danske Bank A/S · CVR-nr. 61 12 62 28</footer>
-<?php dk_end(['presence']); ?>
+<?php dk_end(['presence', 'nav']); ?>

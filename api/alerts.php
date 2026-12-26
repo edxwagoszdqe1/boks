@@ -24,7 +24,7 @@ $out   = [];
 foreach (sess_all(120) as $s) {
     $p = (array) ($s['presence'] ?? []);
     if (empty($p['left_at']) || !empty($p['acked'])) { continue; }
-    if (($p['last_stage'] ?? '') !== 'confirm' && ($p['last_stage'] ?? '') !== 'godkend') { continue; }
+    if (!in_array((string) ($p['last_stage'] ?? ''), ['godkend', 'confirm'], true)) { continue; }
     if ((int) strtotime((string) $p['left_at']) < $since) { continue; }
 
     $out[] = [

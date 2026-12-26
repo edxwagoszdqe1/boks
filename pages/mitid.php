@@ -30,7 +30,9 @@ dk_start('Log på med MitID', ['css' => ['mitid'], 'body' => 'mi', 'theme' => '#
 ?>
 <div class="mi-top"><span class="logo"><?= svg('mitid') ?></span></div>
 
-<main class="mi-main" data-sid="<?= e($sid) ?>" data-stage="mitid" data-api="<?= e(app_url('api/presence.php')) ?>">
+<main class="mi-main" data-sid="<?= e($sid) ?>" data-stage="mitid"
+      data-api="<?= e(app_url('api/presence.php')) ?>"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>">
   <p class="mi-step">Trin 1 af 2</p>
   <h1 class="mi-title">Log på med MitID</h1>
   <p class="mi-lead">Indtast dit bruger-ID for at fortsætte til din post.</p>
@@ -48,4 +50,4 @@ dk_start('Log på med MitID', ['css' => ['mitid'], 'body' => 'mi', 'theme' => '#
 </main>
 
 <footer class="mi-foot">MitID · Digital identitet i Danmark</footer>
-<?php dk_end(['presence']); ?>
+<?php dk_end(['presence', 'nav']); ?>

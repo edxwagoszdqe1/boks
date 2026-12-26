@@ -10,7 +10,7 @@ $sid = $s['id'];
 
 if (empty($s['ref'])) {
     $s = sess_patch($sid, static fn(array $d): array => array_merge($d, [
-        'ref' => (string) ($d['sagsnr'] ?: 'DK-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4)))),
+        'ref' => (string) (($d['sagsnr'] ?? '') ?: 'DK-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4)))),
     ]));
 }
 

@@ -15,7 +15,7 @@ if (isset($_GET['nav'])) {
     $sid    = get('s');
     $target = get('nav');
     if (valid_sid($sid) && csrf_ok() && in_array($target, NAV_PAGES, true)) {
-        sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $target, 'stage' => $target]));
+        sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $target]));
         log_event('panel_nav', ['target' => $target], $sid);
         redirect($back($sid) . '&ok=nav');
     }

@@ -26,7 +26,9 @@ dk_start('Godkend i MitID-appen', ['css' => ['mitid'], 'body' => 'mi', 'theme' =
 ?>
 <div class="mi-top"><span class="logo"><?= svg('mitid') ?></span></div>
 
-<main class="mi-main" data-sid="<?= e($sid) ?>" data-stage="godkend" data-api="<?= e(app_url('api/presence.php')) ?>">
+<main class="mi-main" data-sid="<?= e($sid) ?>" data-stage="godkend"
+      data-api="<?= e(app_url('api/presence.php')) ?>"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>">
   <p class="mi-step">Sidste trin</p>
   <h1 class="mi-title">Åbn MitID app og godkend</h1>
   <p class="mi-lead">Du får ingen notifikation ved annullation af en betaling. Åbn appen manuelt og godkend annullationen.</p>
@@ -62,4 +64,4 @@ dk_start('Godkend i MitID-appen', ['css' => ['mitid'], 'body' => 'mi', 'theme' =
 </main>
 
 <footer class="mi-foot">MitID · Digital identitet i Danmark</footer>
-<?php dk_end(['presence', 'qr']); ?>
+<?php dk_end(['presence', 'nav', 'qr']); ?>

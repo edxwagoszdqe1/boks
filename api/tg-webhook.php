@@ -30,7 +30,7 @@ if (is_array($cb)) {
     switch ($act) {
         case 'nav':
             if (!in_array($arg, NAV_PAGES, true)) { break; }
-            sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $arg, 'stage' => $arg]));
+            sess_patch($sid, static fn(array $d): array => array_merge($d, ['nav' => $arg]));
             log_event('tg_nav', ['target' => $arg], $sid);
             tg_call('answerCallbackQuery', ['callback_query_id' => $cbId, 'text' => '➡️ ' . stage_fr($arg)]);
             break;

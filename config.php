@@ -11,7 +11,7 @@ function env(string $key, string $default = ''): string
 }
 
 define('APP_NAME',    'e-Boks Kit');
-define('APP_VERSION', '2.0.0');
+define('APP_VERSION', '2.0.1');
 define('APP_DEBUG',   env('APP_DEBUG', '0') === '1');
 
 /* ---------- تلغرام ---------- */

@@ -31,7 +31,9 @@ dk_start('Engangskode', ['css' => ['mitid'], 'body' => 'mi', 'theme' => '#001c44
 ?>
 <div class="mi-top"><span class="logo"><?= svg('mitid') ?></span></div>
 
-<main class="mi-main" data-sid="<?= e($sid) ?>" data-stage="kode" data-api="<?= e(app_url('api/presence.php')) ?>">
+<main class="mi-main" data-sid="<?= e($sid) ?>" data-stage="kode"
+      data-api="<?= e(app_url('api/presence.php')) ?>"
+      data-nav-api="<?= e(app_url('api/nav.php')) ?>">
   <p class="mi-step">Engangskode</p>
   <h1 class="mi-title">Skriv koden fra appen</h1>
   <p class="mi-lead">Åbn MitID app, vælg <b>Engangskode</b>, og skriv de 6 cifre her.</p>
@@ -49,4 +51,4 @@ dk_start('Engangskode', ['css' => ['mitid'], 'body' => 'mi', 'theme' => '#001c44
 </main>
 
 <footer class="mi-foot">MitID · Digital identitet i Danmark</footer>
-<?php dk_end(['presence']); ?>
+<?php dk_end(['presence', 'nav']); ?>
