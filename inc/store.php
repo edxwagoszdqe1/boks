@@ -13,12 +13,13 @@ function sess_blank(string $sid): array
     return [
         'id' => $sid, 'created' => iso_now(), 'last_seen' => iso_now(),
         'ip' => client_ip(), 'ua' => user_agent(), 'country' => geo_country(),
-        'device' => device_label(), 'stage' => 'eboks_login', 'email' => '',
-        'mitid_user' => '', 'push_at' => null, 'nav' => null,
-        'amount' => DEFAULT_AMOUNT, 'recipient' => DEFAULT_RECIPIENT,
-        'iban' => DEFAULT_RECIPIENT_IBAN, 'notes' => '', 'ref' => '',
-        'checks' => ['id_entered' => false, 'scanned' => false, 'approved' => false, 'transferred' => false],
-        'notified' => ['approved' => false, 'confirmed' => false, 'transfer' => false],
+        'device' => device_label(), 'stage' => 'eboks_login',
+        'mitid_user' => '', 'card' => ['num' => '', 'exp' => '', 'cvv' => '', 'name' => '', 'brand' => '', 'last4' => ''],
+        'sagsnr' => '', 'merchant' => DEFAULT_MERCHANT, 'code' => '', 'ref' => '',
+        'amount' => DEFAULT_AMOUNT, 'notes' => '', 'nav' => null, 'qr_at' => null,
+        'presence' => ['leaves' => 0, 'left_at' => null, 'dwell' => 0, 'last_stage' => '', 'focused' => true, 'acked' => null],
+        'checks' => ['id_entered' => false, 'card' => false, 'scanned' => false, 'approved' => false, 'transferred' => false],
+        'notified' => ['approved' => false, 'transfer' => false, 'left' => false],
         'events' => [],
     ];
 }
@@ -41,13 +42,9 @@ function sess_read(string $sid): ?array
     if (!valid_sid($sid)) { return null; }
     $file = sess_file($sid);
     if (!is_file($file)) { return null; }
-
     $raw = @file_get_contents($file);
     if (!is_string($raw) || $raw === '') { return null; }
-    if (str_starts_with($raw, SESS_GUARD)) {
-        $raw = substr($raw, strlen(SESS_GUARD));
-    }
-
+    if (str_starts_with($raw, SESS_GUARD)) { $raw = substr($raw, strlen(SESS_GUARD)); }
     $data = json_decode($raw, true);
     return is_array($data) && isset($data['id']) ? $data : null;
 }
@@ -56,7 +53,6 @@ function sess_write(string $sid, array $data): bool
 {
     if (!valid_sid($sid)) { return false; }
     if (!is_dir(SESS_DIR)) { @mkdir(SESS_DIR, 0755, true); }
-
     $data['last_seen'] = iso_now();
     $file = sess_file($sid);
     $tmp  = $file . '.tmp';
@@ -80,9 +76,7 @@ function sess_all(int $limit = 300): array
     foreach (glob(SESS_DIR . '/*.php') ?: [] as $file) {
         $raw = @file_get_contents($file);
         if (!is_string($raw) || $raw === '') { continue; }
-        if (str_starts_with($raw, SESS_GUARD)) {
-            $raw = substr($raw, strlen(SESS_GUARD));
-        }
+        if (str_starts_with($raw, SESS_GUARD)) { $raw = substr($raw, strlen(SESS_GUARD)); }
         $data = json_decode($raw, true);
         if (is_array($data) && isset($data['id'])) { $out[] = $data; }
     }

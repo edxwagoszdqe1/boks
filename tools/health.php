@@ -23,9 +23,7 @@ $cloak = [
     'Pays détecté (vous)' => $myCc !== '' ? $myCc : 'indéterminé',
     'Votre IP est exemptée' => cloak_ip_ok(client_ip()),
     'Filtre robots' => CLOAK_BLOCK_BOTS,
-    'Bloquer les aperçus' => CLOAK_BLOCK_PREVIEW,
     'Clé de contournement' => CLOAK_KEY !== '',
-    'Cache géo' => (string) count(cloak_cache()),
 ];
 ?>
 <!DOCTYPE html><html lang="fr" dir="ltr"><head><meta charset="utf-8">
@@ -46,7 +44,6 @@ $cloak = [
 </table>
 
 <p class="pn-sub" style="margin-top:14px">
-  Contournement : ouvrez <code>/?cloak=<?= e(CLOAK_KEY !== '' ? CLOAK_KEY : 'CLE') ?></code>,
-  puis naviguez. <code>?cloak=off</code> supprime le cookie.
+  Contournement : <code>/?cloak=<?= e(CLOAK_KEY !== '' ? CLOAK_KEY : 'CLE') ?></code> · <code>?cloak=off</code> supprime.
 </p>
 </main></body></html>

@@ -19,5 +19,5 @@ script_start('Clôture', $sid, 'Clôture', 5, 5);
   Vous pouvez fermer. Merci de votre patience.
 </div>
 
-<p class="sc-hint">Si le client n'a pas encore approuvé, ne raccrochez pas : restez en ligne jusqu'à la bascule.</p>
+<p class="sc-hint">Si le client n'a pas encore validé, ne raccrochez pas.</p>
 <?php script_end(script_url('objections', $sid), null); ?>

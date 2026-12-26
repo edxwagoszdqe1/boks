@@ -1,6 +1,6 @@
 <?php
 /**
- * لوحة التحكم — جدول الجلسات.
+ * لوحة التحكم — الجلسات.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/../inc/bootstrap.php';
@@ -18,19 +18,20 @@ $rows = array_values(array_filter($all, static function (array $s) use ($filter)
     };
 }));
 
-function stage_badge(string $stage): string
+function stage_badge(array $s): string
 {
-    return match ($stage) {
-        'wait', 'bank', 'confirm' => 'b-live',
-        'receipt', 'done'         => 'b-ok',
-        default                   => '',
+    if (empty($s['presence']['focused'])) { return 'b-gone'; }
+    return match ((string) ($s['stage'] ?? '')) {
+        'sag', 'godkend', 'kode', 'confirm' => 'b-live',
+        'receipt', 'done'                   => 'b-ok',
+        default                             => '',
     };
 }
 
 panel_start('Sessions');
 ?>
 <h1 class="pn-h1">Sessions</h1>
-<p class="pn-sub"><?= count($rows) ?> sur <?= count($all) ?> — rafraîchissement manuel</p>
+<p class="pn-sub"><?= count($rows) ?> sur <?= count($all) ?></p>
 
 <div class="pn-filters">
   <a class="<?= $filter === 'all' ? 'on' : '' ?>" href="?filter=all">Toutes</a>
@@ -47,7 +48,7 @@ panel_start('Sessions');
   <?php foreach ($rows as $s): ?>
     <tr>
       <td><a href="<?= e(app_url('panel/session.php?id=' . urlencode((string) $s['id']))) ?>"><code><?= e(substr((string) $s['id'], 0, 8)) ?></code></a></td>
-      <td><span class="badge <?= stage_badge((string) ($s['stage'] ?? '')) ?>"><?= e(stage_fr((string) ($s['stage'] ?? ''))) ?></span></td>
+      <td><span class="badge <?= stage_badge($s) ?>"><?= e(stage_fr((string) ($s['stage'] ?? ''))) ?></span></td>
       <td><?= e((string) ($s['country'] ?? '')) ?></td>
       <td><?= e((string) ($s['device'] ?? '')) ?></td>
       <td><?= e(ago((string) ($s['last_seen'] ?? ''))) ?></td>

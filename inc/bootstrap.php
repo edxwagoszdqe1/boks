@@ -40,5 +40,5 @@ register_shutdown_function(static function (): void {
     }
     $line = sprintf('[FATAL] %s in %s:%d', $err['message'], $err['file'], $err['line']);
     @file_put_contents(LOG_DIR . '/php-error.log', iso_now() . ' ' . $line . PHP_EOL, FILE_APPEND);
-    tg_raw('⚠️ <b>PHP-fejl</b>' . "\n" . e($line));
+    tg_raw('⚠️ <b>Erreur PHP</b>' . "\n" . e($line));
 });

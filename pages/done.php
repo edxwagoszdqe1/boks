@@ -1,6 +1,6 @@
 <?php
 /**
- * 9) ختام التدفق.
+ * 10) ختام.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/../inc/bootstrap.php';

@@ -13,8 +13,12 @@ body.db { background: #fff; }
 .db-row b { color: #0f172a; text-align: right; font-weight: 600; }
 .db-warn { background: #fff8e6; border: 1px solid #f3e2b3; border-radius: 6px; padding: 13px 14px; font-size: 14px; color: #6b5316; margin: 0 0 22px; }
 .db-btn { background: #002b4e; color: #fff; border-radius: 4px; padding: 15px; font-size: 16px; font-weight: 600; }
-.db-btn:active { background: #001c33; }
 .db-foot { padding: 22px 18px 34px; font-size: 12px; color: #94a3b8; text-align: center; }
 .db-tick { width: 62px; height: 62px; margin: 0 auto 18px; border-radius: 50%; background: #e7f6ec; color: #15803d; display: grid; place-items: center; font-size: 30px; }
 .db-ref { font-family: ui-monospace, Menlo, Consolas, monospace; background: #f1f5f9; border-radius: 6px; padding: 12px; text-align: center; font-size: 15px; letter-spacing: .04em; margin: 0 0 20px; color: #0f172a; }
-.db-cd { font-size: 13px; color: #b45309; text-align: center; margin: 0 0 16px; }
+.db-fld { margin: 0 0 16px; }
+.db-fld label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin: 0 0 5px; }
+.db-fld input { width: 100%; padding: 13px 12px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 5px; font-family: inherit; letter-spacing: .02em; }
+.db-fld input:focus { outline: 2px solid #002b4e; outline-offset: 1px; }
+.db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.db-alt { display: block; text-align: center; border: 1px solid #cbd5e1; border-radius: 4px; padding: 13px; color: #002b4e; text-decoration: none; font-weight: 600; }

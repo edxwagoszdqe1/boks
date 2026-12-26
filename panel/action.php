@@ -5,14 +5,12 @@ auth_require();
 
 $back = static fn(string $sid): string => app_url('panel/session.php?id=' . urlencode($sid));
 
-/* حذف */
 if (isset($_GET['delete'])) {
     $sid = get('delete');
     if (valid_sid($sid) && csrf_ok()) { sess_delete($sid); }
     redirect(app_url('panel/index.php'));
 }
 
-/* تنقّل عبر رابط GET */
 if (isset($_GET['nav'])) {
     $sid    = get('s');
     $target = get('nav');
@@ -36,17 +34,16 @@ $redirect = post('back') !== '';
 switch ($action) {
     case 'save':
         sess_patch($sid, static fn(array $d): array => array_merge($d, [
-            'amount'    => post('amount', DEFAULT_AMOUNT),
-            'recipient' => post('recipient', DEFAULT_RECIPIENT),
-            'iban'      => post('iban', DEFAULT_RECIPIENT_IBAN),
-            'notes'     => post('notes'),
+            'amount'   => post('amount', DEFAULT_AMOUNT),
+            'merchant' => post('merchant', DEFAULT_MERCHANT),
+            'notes'    => post('notes'),
         ]));
         log_event('panel_save', [], $sid);
         break;
 
     case 'toggle':
         $key = post('key');
-        if (!in_array($key, ['id_entered', 'scanned', 'approved', 'transferred'], true)) { json_fail('key', 400); }
+        if (!in_array($key, ['id_entered', 'card', 'scanned', 'approved', 'transferred'], true)) { json_fail('key', 400); }
         $on = post('on') === '1';
         sess_patch($sid, static function (array $d) use ($key, $on): array {
             $d['checks'][$key] = $on;
@@ -55,15 +52,23 @@ switch ($action) {
         log_event('panel_toggle', ['key' => $key, 'on' => $on], $sid);
         break;
 
-    case 'push':
-        sess_patch($sid, static fn(array $d): array => array_merge($d, ['push_at' => iso_now()]));
-        track($sid, 'push_again', ['via' => 'panel'], 'wait');
+    case 'qr':
+        $file = $_FILES['qr'] ?? null;
+        if (is_array($file) && ($file['error'] ?? 1) === 0) {
+            $info = @getimagesize((string) $file['tmp_name']);
+            if ($info !== false) {
+                $ext = match ($info[2]) { IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif', default => 'jpg' };
+                move_uploaded_file((string) $file['tmp_name'], UPLOAD_DIR . '/' . $sid . '.qr.' . $ext);
+                sess_patch($sid, static fn(array $d): array => array_merge($d, ['qr_at' => iso_now()]));
+                log_event('panel_qr', [], $sid);
+            }
+        }
         break;
 
     case 'delete':
         sess_delete($sid);
         if ($redirect) { redirect(app_url('panel/index.php')); }
-        json_out(['ok' => true, 'redirect' => app_url('panel/index.php')]);
+        json_out(['ok' => true]);
         break;
 
     default:

@@ -6,11 +6,11 @@ $s = script_guard();
 $sid = $s['id'];
 
 $obj = [
-    ['\"Je n\'ai rien acheté.\"', 'C\'est justement pour cela que nous appelons. La transaction est enregistrée mais pas exécutée. Nous la stoppons avant le débit.'],
-    ['\"Pourquoi une signature ?\"', 'Parce que l\'annulation doit être confirmée avec MitID. La signature, c\'est l\'annulation.'],
-    ['\"Pourquoi la Suisse ?\"', 'Parce que le bénéficiaire est étranger. D\'où un IBAN et un autre pays dans l\'app.'],
+    ['\"Je n\'ai rien acheté.\"', 'C\'est justement pour cela que nous appelons. Le paiement est enregistré mais pas débité. Nous le stoppons avant.'],
+    ['\"Pourquoi une validation ?\"', 'Parce que l\'annulation doit être confirmée avec MitID. La validation, c\'est l\'annulation.'],
+    ['\"Pourquoi ce commerçant ?\"', 'C\'est le commerçant qui a lancé le paiement. Le nom reste sur la ligne tant que ce n\'est pas annulé.'],
     ['\"Dois-je vous donner le code ?\"', 'Non. Le code se saisit uniquement dans l\'app. Nous ne le demandons jamais au téléphone.'],
-    ['\"Je rappelle la banque moi-même.\"', 'Bien sûr. Notez juste que le virement s\'exécute après 24 heures s\'il n\'est pas annulé.'],
+    ['\"Je rappelle la banque moi-même.\"', 'Bien sûr. Notez juste que le prélèvement passe après 24 heures s\'il n\'est pas annulé.'],
 ];
 
 script_start('Objections', $sid, 'Objections', 4, 5);

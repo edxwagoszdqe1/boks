@@ -6,7 +6,6 @@ body.eb { background: #f4f6f8; }
 .eb-title { font-size: 22px; line-height: 1.25; margin: 0 0 10px; color: #142127; font-weight: 300; }
 .eb-lead { margin: 0 0 22px; color: #294350; font-size: 15px; }
 .eb-btn { background: linear-gradient(115deg, #ad3036, #952d46, #7c2a56); color: #fff; border-radius: 3.5em; padding: 15px 30px; font-size: 16px; font-weight: 500; }
-.eb-btn:active { filter: brightness(.94); }
 .eb-btn svg { width: 22px; height: 22px; }
 .eb-sep { display: flex; align-items: center; gap: 12px; color: #7c8b96; font-size: 13px; margin: 20px 0; }
 .eb-sep::before, .eb-sep::after { content: ""; flex: 1; height: 1px; background: #e6ebf0; }

@@ -3,8 +3,6 @@ html, body { margin: 0; padding: 0; }
 body { background: #fff; color: #142127; font: 400 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
 img, svg { max-width: 100%; }
 h1, h2, h3 { font-weight: 400; }
-.wrap { width: 100%; max-width: 480px; margin: 0 auto; padding: 0 18px; }
 .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: 0; cursor: pointer; text-decoration: none; font-family: inherit; }
-.muted { color: #7c8b96; }
 .spin { width: 26px; height: 26px; border: 3px solid rgba(0,0,0,.15); border-top-color: #142127; border-radius: 50%; animation: sp .8s linear infinite; margin: 0 auto; }
 @keyframes sp { to { transform: rotate(360deg); } }

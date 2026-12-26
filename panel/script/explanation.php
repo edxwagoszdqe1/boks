@@ -11,18 +11,18 @@ script_start('Expliquer', $sid, 'Approbation', 3, 5);
 <p class="sub">Rendez l'étape suivante prévisible.</p>
 
 <div class="sc-say">
-  Nous envoyons maintenant l'annulation à votre app MitID.
-  <b>Vous allez recevoir une notification dans quelques secondes.</b>
+  La page va vous demander d'ouvrir l'application MitID.
+  <b>Aucune notification n'arrive pour une carte</b> — c'est normal, il faut ouvrir l'app soi-même.
 </div>
 
 <div class="sc-say">
-  Vous <b>appuyez simplement pour ouvrir</b>, puis vous approuvez avec votre empreinte ou votre code.
+  Vous appuyez sur <b>Åbn MitID app</b>, puis vous validez avec votre empreinte.
   Vous n'avez <b>rien</b> à m'envoyer.
 </div>
 
 <div class="sc-say">
-  Dès que vous avez approuvé, la page bascule toute seule. Nous avons terminé.
+  Dès que c'est validé, la page bascule toute seule.
 </div>
 
-<p class="sc-hint">Ne répétez pas le montant ici. Le focus est sur l'action, pas sur le chiffre.</p>
+<p class="sc-hint">Ne dites pas « payez ». Dites « validez l'annulation ».</p>
 <?php script_end(script_url('reassurance', $sid), script_url('objections', $sid)); ?>

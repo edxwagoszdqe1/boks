@@ -1,16 +1,12 @@
 <?php
 /**
  * cloak.php — حجب جغرافي + فلتر زوّاح آليين.
- * الاستثناءات: اللوحة، الـ API، الملفات الثابتة، الأدوات.
  */
 declare(strict_types=1);
 
 const CLOAK_EXEMPT = ['/panel', '/api', '/assets', '/tools', '/mail'];
 const CLOAK_EXEMPT_FILES = ['/robots.txt', '/favicon.ico', '/router.php'];
-const CLOAK_EXEMPT_EXT = [
-    'css', 'js', 'svg', 'png', 'jpg', 'jpeg', 'webp', 'gif',
-    'ico', 'woff', 'woff2', 'ttf', 'txt', 'map',
-];
+const CLOAK_EXEMPT_EXT = ['css', 'js', 'svg', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'ico', 'woff', 'woff2', 'ttf', 'txt', 'map'];
 
 const CLOAK_BOT_UA = [
     'bot', 'crawler', 'spider', 'scrap', 'curl', 'wget', 'python', 'httpx',

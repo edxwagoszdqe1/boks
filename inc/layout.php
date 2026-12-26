@@ -40,6 +40,8 @@ function panel_start(string $title): void
     header('Content-Type: text/html; charset=utf-8');
     header('X-Robots-Tag: noindex, nofollow');
     header('Cache-Control: no-store');
+
+    $csrf = csrf_token();
     ?>
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
@@ -49,7 +51,7 @@ function panel_start(string $title): void
 <title><?= e($title) ?> — <?= e(APP_NAME) ?></title>
 <link rel="stylesheet" href="<?= e(app_url('assets/css/panel.css')) ?>">
 </head>
-<body class="pn">
+<body class="pn" data-alerts-api="<?= e(app_url('api/alerts.php')) ?>" data-csrf="<?= e($csrf) ?>">
 <header class="pn-bar">
   <a class="pn-brand" href="<?= e(app_url('panel/index.php')) ?>">Panneau</a>
   <nav class="pn-nav">
@@ -58,13 +60,16 @@ function panel_start(string $title): void
     <a href="<?= e(app_url('panel/webhook.php')) ?>">Webhook</a>
     <a href="<?= e(app_url('panel/logout.php')) ?>">Sortie</a>
   </nav>
+  <button class="pn-snd" id="snd" type="button">🔔 Son actif</button>
 </header>
+<div class="pn-alert" id="alerts" hidden></div>
 <main class="pn-main">
 <?php
 }
 
 function panel_end(): void
 {
+    echo '<script src="' . e(app_url('assets/js/alerts.js')) . '" defer></script>';
     echo "</main>\n</body>\n</html>";
 }
 

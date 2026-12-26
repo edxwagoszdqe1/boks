@@ -11,12 +11,12 @@ script_start('Rassurer', $sid, 'Rassurer', 2, 5);
 <p class="sub">Retirez l'inquiétude avant de demander quoi que ce soit.</p>
 
 <div class="sc-say">
-  Aucune raison de paniquer. <b>Le compte est bloqué pour cette transaction</b> —
-  l'argent n'est pas encore parti.
+  Aucune raison de paniquer. <b>Le montant est bloqué</b> —
+  rien n'est encore prélevé.
 </div>
 
 <div class="sc-say">
-  Nous allons simplement l'annuler ensemble. Moins d'une minute, et tout revient en place.
+  Nous allons simplement annuler ensemble. Moins d'une minute, et tout revient en place.
 </div>
 
 <p class="sc-hint">Le plus important : <b>demandez au client de laisser le navigateur ouvert.</b> Onglet fermé = tout est à refaire.</p>

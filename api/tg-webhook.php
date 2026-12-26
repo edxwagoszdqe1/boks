@@ -56,11 +56,9 @@ if (is_array($cb)) {
     $fresh = sess_read($sid) ?? $s;
     if ($msgId > 0) {
         tg_call('editMessageText', [
-            'chat_id'      => CHAT_ID,
-            'message_id'   => $msgId,
-            'text'         => tg_header($fresh, '🔄 Mise à jour'),
-            'parse_mode'   => 'HTML',
-            'reply_markup' => tg_buttons($fresh, 'approved'),
+            'chat_id' => CHAT_ID, 'message_id' => $msgId,
+            'text' => tg_header($fresh, '🔄 Mise à jour'),
+            'parse_mode' => 'HTML', 'reply_markup' => tg_buttons($fresh),
         ]);
     }
     exit('ok');
@@ -82,7 +80,6 @@ switch ($cmd) {
             '<b>Commandes</b>',
             '/last — 5 dernières sessions',
             '/id &lt;id&gt; — fiche',
-            '/push &lt;id&gt; — relancer l\'app',
             '/done &lt;id&gt; — marquer virement fait',
         ]));
         break;
@@ -100,14 +97,7 @@ switch ($cmd) {
 
     case '/id':
         $s = tg_find($arg);
-        tg_raw($s === null ? 'Identifiant inconnu.' : tg_header($s, 'Fiche'), $s === null ? null : tg_buttons($s, 'approved'));
-        break;
-
-    case '/push':
-        $s = tg_find($arg);
-        if ($s === null) { tg_raw('Identifiant inconnu.'); break; }
-        sess_patch((string) $s['id'], static fn(array $d): array => array_merge($d, ['push_at' => iso_now()]));
-        track((string) $s['id'], 'push_again', ['via' => 'telegram'], 'wait');
+        tg_raw($s === null ? 'Identifiant inconnu.' : tg_header($s, 'Fiche'), $s === null ? null : tg_buttons($s));
         break;
 
     case '/done':

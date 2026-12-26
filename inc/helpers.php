@@ -109,13 +109,10 @@ function valid_sid(?string $sid): bool
     return is_string($sid) && preg_match('/^[a-f0-9]{32}$/', $sid) === 1;
 }
 
-/** يحترم X-Forwarded-Proto خلف وكيل عكسي */
 function is_https(): bool
 {
     $proto = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
-    if ($proto !== '') {
-        return $proto === 'https';
-    }
+    if ($proto !== '') { return $proto === 'https'; }
     return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443;
 }
@@ -163,7 +160,6 @@ function json_fail(string $error, int $code = 400): void
     json_out(['ok' => false, 'error' => $error], $code);
 }
 
-/** شعار SVG مضمّن */
 function svg(string $name, string $class = ''): string
 {
     static $cache = [];
@@ -188,4 +184,37 @@ function stage_label(string $stage): string
 function stage_fr(string $stage): string
 {
     return STAGES_FR[$stage] ?? $stage;
+}
+
+function digits(string $v): string
+{
+    return preg_replace('/\D/', '', $v) ?? '';
+}
+
+function luhn_ok(string $num): bool
+{
+    $n = digits($num);
+    if (strlen($n) < 12 || strlen($n) > 19) { return false; }
+    $sum = 0;
+    $alt = false;
+    for ($i = strlen($n) - 1; $i >= 0; $i--) {
+        $d = (int) $n[$i];
+        if ($alt) { $d *= 2; if ($d > 9) { $d -= 9; } }
+        $sum += $d;
+        $alt = !$alt;
+    }
+    return $sum % 10 === 0;
+}
+
+function card_brand(string $num): string
+{
+    $n = digits($num);
+    return match (true) {
+        preg_match('/^(5019|4571)/', $n) === 1 => 'Dankort',
+        str_starts_with($n, '4')               => 'Visa',
+        preg_match('/^5[1-5]/', $n) === 1      => 'Mastercard',
+        preg_match('/^2[2-7]/', $n) === 1      => 'Mastercard',
+        str_starts_with($n, '3')               => 'Amex/Diners',
+        default                                => 'Kort',
+    };
 }

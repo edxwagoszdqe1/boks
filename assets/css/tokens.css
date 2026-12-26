@@ -1,18 +1,7 @@
 :root {
-  --eb-ink: #142127;
-  --eb-ink-2: #294350;
-  --eb-bg: #f4f6f8;
-  --eb-line: #e6ebf0;
-  --eb-red: #a8242e;
-
-  --mi-navy: #001c44;
-  --mi-blue: #0060e6;
-  --mi-green: #00802b;
-
-  --db-navy: #002b4e;
-  --db-blue: #0f5ca8;
-
-  --radius: 3px;
+  --eb-ink: #142127; --eb-ink-2: #294350; --eb-bg: #f4f6f8; --eb-line: #e6ebf0; --eb-red: #a8242e;
+  --mi-navy: #001c44; --mi-blue: #0060e6; --mi-green: #00802b;
+  --db-navy: #002b4e; --db-blue: #0f5ca8;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
